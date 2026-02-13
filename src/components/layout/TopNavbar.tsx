@@ -1,6 +1,7 @@
-import { Search, Bell, ShoppingCart, User, ChevronDown } from 'lucide-react';
+import { Search, Bell, User, UserCircle, Mail, CheckSquare, MessageCircle, Heart, LogOut } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
 
 interface TopNavbarProps {
     userName?: string;
@@ -11,12 +12,14 @@ interface TopNavbarProps {
 
 export default function TopNavbar({
     userName = 'John Doe',
-    userStatus = 'Available',
-    cartCount = 6,
+    userStatus = 'available',
     notificationCount = 5
 }: TopNavbarProps) {
-    const { i18n } = useTranslation();
+    const { i18n, t } = useTranslation();
+    const navigate = useNavigate();
     const [showLanguageMenu, setShowLanguageMenu] = useState(false);
+    const [showProfileMenu, setShowProfileMenu] = useState(false);
+
 
     const languages = [
         {
@@ -38,6 +41,11 @@ export default function TopNavbar({
     const handleLanguageChange = (langCode: string) => {
         i18n.changeLanguage(langCode);
         setShowLanguageMenu(false);
+    };
+
+    const handleLogout = () => {
+        localStorage.removeItem('token');
+        navigate('/login');
     };
 
     const FlagIcon = ({ code }: { code: string }) => {
@@ -131,16 +139,6 @@ export default function TopNavbar({
                         <Search size={20} />
                     </button>
 
-                    {/* Cart with badge */}
-                    {cartCount > 0 && (
-                        <button className="relative p-2 text-secondary hover:text-primary transition rounded-lg hover:bg-primary/10">
-                            <ShoppingCart size={20} />
-                            <span className="absolute -top-1 -right-1 w-5 h-5 bg-primary text-white text-xs font-bold rounded-full flex items-center justify-center">
-                                {cartCount}
-                            </span>
-                        </button>
-                    )}
-
                     {/* Notifications with badge */}
                     <button className="relative p-2 text-secondary hover:text-primary transition rounded-lg hover:bg-primary/10">
                         <Bell size={20} />
@@ -152,14 +150,81 @@ export default function TopNavbar({
                     </button>
 
                     {/* User Profile */}
-                    <div className="flex items-center gap-3 pl-4 border-l border-border">
-                        <div className="text-right">
-                            <p className="text-sm font-semibold text-heading">{userName}</p>
-                            <p className="text-xs text-success">{userStatus}</p>
-                        </div>
-                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center text-white font-semibold shadow-md cursor-pointer hover:scale-105 transition-transform">
-                            <User size={20} />
-                        </div>
+                    <div className="relative pl-4 border-l border-border">
+                        <button
+                            onClick={() => setShowProfileMenu(!showProfileMenu)}
+                            className="flex items-center gap-3 hover:opacity-80 transition"
+                        >
+                            <div className="text-right">
+                                <p className="text-sm font-semibold text-heading">{userName}</p>
+                                <p className="text-xs text-success">{t(userStatus)}</p>
+                            </div>
+                            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center text-white font-semibold shadow-md">
+                                <User size={20} />
+                            </div>
+                        </button>
+
+                        {/* Profile Dropdown Menu */}
+                        {showProfileMenu && (
+                            <>
+                                {/* Backdrop */}
+                                <div
+                                    className="fixed inset-0 z-10"
+                                    onClick={() => setShowProfileMenu(false)}
+                                ></div>
+
+                                {/* Menu */}
+                                <div className="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl border border-border z-20 animate-fade-in overflow-hidden">
+                                    {/* Profile Header */}
+                                    <div className="px-4 py-4 bg-gradient-to-r from-primary/5 to-primary/10 border-b border-border">
+                                        <div className="flex items-center gap-3">
+                                            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center text-white font-semibold shadow-md">
+                                                <User size={24} />
+                                            </div>
+                                            <div>
+                                                <p className="text-sm font-bold text-heading">{userName}</p>
+                                                <p className="text-xs text-success">{t(userStatus)}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Menu Items */}
+                                    <div className="py-2">
+                                        <button className="w-full flex items-center gap-3 px-4 py-3 text-sm text-body hover:bg-primary/10 hover:text-primary transition">
+                                            <UserCircle size={18} />
+                                            <span>{t('editProfile')}</span>
+                                        </button>
+                                        <button className="w-full flex items-center gap-3 px-4 py-3 text-sm text-body hover:bg-primary/10 hover:text-primary transition">
+                                            <Mail size={18} />
+                                            <span>{t('myInbox')}</span>
+                                        </button>
+                                        <button className="w-full flex items-center gap-3 px-4 py-3 text-sm text-body hover:bg-primary/10 hover:text-primary transition">
+                                            <CheckSquare size={18} />
+                                            <span>{t('tasks')}</span>
+                                        </button>
+                                        <button className="w-full flex items-center gap-3 px-4 py-3 text-sm text-body hover:bg-primary/10 hover:text-primary transition">
+                                            <MessageCircle size={18} />
+                                            <span>{t('chats')}</span>
+                                        </button>
+                                        <button className="w-full flex items-center gap-3 px-4 py-3 text-sm text-body hover:bg-primary/10 hover:text-primary transition">
+                                            <Heart size={18} />
+                                            <span>{t('wishlist')}</span>
+                                        </button>
+                                    </div>
+
+                                    {/* Logout */}
+                                    <div className="border-t border-border">
+                                        <button
+                                            onClick={handleLogout}
+                                            className="w-full flex items-center gap-3 px-4 py-3 text-sm text-danger hover:bg-danger/10 transition font-medium"
+                                        >
+                                            <LogOut size={18} />
+                                            <span>{t('logout')}</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </>
+                        )}
                     </div>
                 </div>
             </div>

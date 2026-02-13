@@ -1,8 +1,122 @@
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
 
+/* Import Toastify CSS */
+@import 'react-toastify/dist/ReactToastify.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Custom Vuexy-style Toast Animations */
+@keyframes slideInRight {
+  from {
+    transform: translate3d(110%, 0, 0);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translate3d(110%, 0, 0);
+    opacity: 0;
+  }
+}
+
+/* Vuexy Toast Styling */
+.Toastify__toast-container {
+  width: 400px !important;
+  padding: 0 !important;
+}
+
+.Toastify__toast {
+  border-radius: 0.5rem !important;
+  padding: 1rem 1.25rem !important;
+  box-shadow: 0 4px 24px 0 rgba(34, 41, 47, 0.1) !important;
+  font-family: 'Montserrat', sans-serif !important;
+  min-height: 64px !important;
+  margin-bottom: 1rem !important;
+}
+
+.Toastify__toast--success {
+  background-color: #ffffff !important;
+  color: #28c76f !important;
+  border-left: 4px solid #28c76f !important;
+}
+
+.Toastify__toast--error {
+  background-color: #ffffff !important;
+  color: #ea5455 !important;
+  border-left: 4px solid #ea5455 !important;
+}
+
+.Toastify__toast--warning {
+  background-color: #ffffff !important;
+  color: #ff9f43 !important;
+  border-left: 4px solid #ff9f43 !important;
+}
+
+.Toastify__toast--info {
+  background-color: #ffffff !important;
+  color: #00cfe8 !important;
+  border-left: 4px solid #00cfe8 !important;
+}
+
+.Toastify__toast--default {
+  background-color: #ffffff !important;
+  color: #6e6b7b !important;
+  border-left: 4px solid #6e6b7b !important;
+}
+
+.Toastify__toast-body {
+  padding: 0 !important;
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+}
+
+.Toastify__progress-bar {
+  height: 4px !important;
+}
+
+.Toastify__progress-bar--success {
+  background: #28c76f !important;
+}
+
+.Toastify__progress-bar--error {
+  background: #ea5455 !important;
+}
+
+.Toastify__progress-bar--warning {
+  background: #ff9f43 !important;
+}
+
+.Toastify__progress-bar--info {
+  background: #00cfe8 !important;
+}
+
+.Toastify__close-button {
+  color: #6e6b7b !important;
+  opacity: 0.5 !important;
+}
+
+.Toastify__close-button:hover {
+  opacity: 1 !important;
+}
+
+.Toastify__toast--closing {
+  animation: slideOutRight 0.3s ease-in !important;
+}
+
+/* Existing styles */
 
 body {
   @apply bg-background text-body font-sans;

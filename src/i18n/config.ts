@@ -103,6 +103,19 @@ const resources = {
             nurseRole: 'Nurse Role',
             anesthesiologist: 'Anesthesiologist',
 
+            // User Status
+            available: 'Available',
+            busy: 'Busy',
+            away: 'Away',
+            offline: 'Offline',
+
+            // Profile Menu
+            editProfile: 'Edit Profile',
+            myInbox: 'My Inbox',
+            tasks: 'Tasks',
+            chats: 'Chats',
+            wishlist: 'WishList',
+
             // Misc
             years: 'years',
             contactAdmin: 'Contact your administrator for access',
@@ -116,6 +129,39 @@ const resources = {
             viewAlerts: 'View Alerts',
             recentActivity: 'Recent Activity',
             viewAll: 'View All',
+
+            // Delete Confirmation
+            areYouSure: 'Are you sure?',
+            deleteWarning: 'You won\'t be able to revert this!',
+            yesDeleteIt: 'Yes, delete it!',
+            cancel: 'Cancel',
+            deleted: 'Deleted!',
+            deleteSuccess: 'Your record has been deleted.',
+            ok: 'OK',
+
+            // Toast Messages
+            toastSuccess: 'Operation completed successfully!',
+            toastError: 'An error occurred. Please try again.',
+            toastWarning: 'Warning! Please check the entered data.',
+            toastInfo: 'Info: Operation is in progress.',
+            toastDefault: 'System notification.',
+            recordDeleted: 'Record deleted successfully!',
+            operationCancelled: 'Operation cancelled.',
+
+            // Error Messages
+            'errors.networkError': 'Network error. Please check your internet connection.',
+            'errors.serverError': 'Server error. Please try again later.',
+            'errors.unauthorized': 'Unauthorized. Please login again.',
+            'errors.forbidden': 'Access denied. You don\'t have permission for this action.',
+            'errors.notFound': 'Resource not found.',
+            'errors.validationError': 'Validation error. Please check your input.',
+            'errors.timeout': 'Request timeout. Please try again.',
+
+            // Success Messages
+            'success.saved': 'Saved successfully!',
+            'success.updated': 'Updated successfully!',
+            'success.deleted': 'Deleted successfully!',
+            'success.created': 'Created successfully!',
         }
     },
     pt: {
@@ -218,6 +264,19 @@ const resources = {
             nurseRole: 'Enfermeira',
             anesthesiologist: 'Anestesiologista',
 
+            // User Status
+            available: 'Disponível',
+            busy: 'Ocupado',
+            away: 'Ausente',
+            offline: 'Offline',
+
+            // Profile Menu
+            editProfile: 'Editar Perfil',
+            myInbox: 'Caixa de Entrada',
+            tasks: 'Tarefas',
+            chats: 'Conversas',
+            wishlist: 'Lista de Desejos',
+
             // Misc
             years: 'anos',
             contactAdmin: 'Contacte o administrador para acesso',
@@ -231,6 +290,39 @@ const resources = {
             viewAlerts: 'Ver Alertas',
             recentActivity: 'Atividade Recente',
             viewAll: 'Ver Tudo',
+
+            // Delete Confirmation
+            areYouSure: 'Tem a certeza?',
+            deleteWarning: 'Não poderá reverter esta ação!',
+            yesDeleteIt: 'Sim, eliminar!',
+            cancel: 'Cancelar',
+            deleted: 'Eliminado!',
+            deleteSuccess: 'O registo foi eliminado.',
+            ok: 'OK',
+
+            // Toast Messages
+            toastSuccess: 'Operação realizada com sucesso!',
+            toastError: 'Ocorreu um erro. Por favor, tente novamente.',
+            toastWarning: 'Atenção! Verifique os dados inseridos.',
+            toastInfo: 'Informação: A operação está em progresso.',
+            toastDefault: 'Notificação do sistema.',
+            recordDeleted: 'Registo eliminado com sucesso!',
+            operationCancelled: 'Operação cancelada.',
+
+            // Error Messages
+            'errors.networkError': 'Erro de rede. Verifique a sua ligação à internet.',
+            'errors.serverError': 'Erro no servidor. Tente novamente mais tarde.',
+            'errors.unauthorized': 'Não autorizado. Por favor, faça login novamente.',
+            'errors.forbidden': 'Acesso negado. Não tem permissão para esta ação.',
+            'errors.notFound': 'Recurso não encontrado.',
+            'errors.validationError': 'Erro de validação. Verifique os dados inseridos.',
+            'errors.timeout': 'Tempo de espera excedido. Tente novamente.',
+
+            // Success Messages
+            'success.saved': 'Guardado com sucesso!',
+            'success.updated': 'Atualizado com sucesso!',
+            'success.deleted': 'Eliminado com sucesso!',
+            'success.created': 'Criado com sucesso!',
         }
     }
 };

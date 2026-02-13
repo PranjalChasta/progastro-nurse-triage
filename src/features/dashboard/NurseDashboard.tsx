@@ -1,5 +1,7 @@
-import { Users, LogIn, PlayCircle, Clock, CheckCircle, AlertTriangle, Activity, RefreshCw, Printer } from 'lucide-react';
+import { Users, LogIn, PlayCircle, Clock, CheckCircle, AlertTriangle, Activity, RefreshCw, Printer, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import Swal from 'sweetalert2';
+import { showToast } from '../../lib/toast';
 
 interface StatCardProps {
     icon: React.ReactNode;
@@ -57,6 +59,45 @@ export default function NurseDashboard() {
         hour: '2-digit',
         minute: '2-digit'
     });
+
+    const handleDelete = (patientName: string) => {
+        Swal.fire({
+            title: t('areYouSure'),
+            text: t('deleteWarning'),
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#7367f0',
+            cancelButtonColor: '#ea5455',
+            confirmButtonText: t('yesDeleteIt'),
+            cancelButtonText: t('cancel'),
+            customClass: {
+                popup: 'rounded-lg',
+                confirmButton: 'px-6 py-2.5 rounded-md font-semibold',
+                cancelButton: 'px-6 py-2.5 rounded-md font-semibold'
+            },
+            buttonsStyling: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Perform delete action here
+                Swal.fire({
+                    title: t('deleted'),
+                    text: t('deleteSuccess'),
+                    icon: 'success',
+                    confirmButtonColor: '#28c76f',
+                    confirmButtonText: t('ok'),
+                    customClass: {
+                        popup: 'rounded-lg',
+                        confirmButton: 'px-6 py-2.5 rounded-md font-semibold'
+                    }
+                }).then(() => {
+                    // Show toast after clicking OK on success dialog
+                    showToast.success(t('recordDeleted'));
+                });
+            } else if (result.dismiss === Swal.DismissReason.cancel) {
+                showToast.info(t('operationCancelled'));
+            }
+        });
+    };
 
     return (
         <div className="min-h-screen bg-background">
@@ -184,6 +225,38 @@ export default function NurseDashboard() {
                             {t('nursingProcedures')}
                         </h2>
                         <div className="flex items-center gap-3">
+                            <button
+                                onClick={() => showToast.success(t('toastSuccess'))}
+                                className="px-3 py-1.5 bg-success text-white rounded-md hover:bg-success/90 transition text-xs font-semibold"
+                            >
+                                Success
+                            </button>
+                            <button
+                                onClick={() => showToast.error(t('toastError'))}
+                                className="px-3 py-1.5 bg-danger text-white rounded-md hover:bg-danger/90 transition text-xs font-semibold"
+                            >
+                                Error
+                            </button>
+                            <button
+                                onClick={() => showToast.warning(t('toastWarning'))}
+                                className="px-3 py-1.5 bg-warning text-white rounded-md hover:bg-warning/90 transition text-xs font-semibold"
+                            >
+                                Warning
+                            </button>
+                            <button
+                                onClick={() => showToast.info(t('toastInfo'))}
+                                className="px-3 py-1.5 bg-info text-white rounded-md hover:bg-info/90 transition text-xs font-semibold"
+                            >
+                                Info
+                            </button>
+                            <button
+                                onClick={() => showToast.default(t('toastDefault'))}
+                                className="px-3 py-1.5 bg-secondary text-white rounded-md hover:bg-secondary/90 transition text-xs font-semibold"
+                            >
+                                Default
+                            </button>
+                        </div>
+                        <div className="flex items-center gap-3">
                             <span className="text-sm text-secondary">{t('autoRefresh')}: 30s</span>
                             <button className="px-4 py-2 border border-info text-info rounded-md hover:bg-info/10 transition flex items-center text-sm">
                                 <RefreshCw size={14} className="mr-2" />
@@ -245,9 +318,17 @@ export default function NurseDashboard() {
                                         </td>
                                         <td className="py-3 px-4 font-mono">--:--</td>
                                         <td className="py-3 px-4">
-                                            <button className="text-info hover:bg-info/10 p-2 rounded">
-                                                <LogIn size={16} />
-                                            </button>
+                                            <div className="flex items-center gap-2">
+                                                <button className="text-info hover:bg-info/10 p-2 rounded transition">
+                                                    <LogIn size={16} />
+                                                </button>
+                                                <button
+                                                    onClick={() => handleDelete('ALBERTO FERREIRA DA SILVA')}
+                                                    className="text-danger hover:bg-danger/10 p-2 rounded transition"
+                                                >
+                                                    <Trash2 size={16} />
+                                                </button>
+                                            </div>
                                         </td>
                                     </tr>
                                 </tbody>

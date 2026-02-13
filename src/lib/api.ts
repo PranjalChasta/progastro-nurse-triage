@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { handleError, handleNetworkError } from './errorHandler';
 
 // API base URL from environment variable or default
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
@@ -9,6 +10,7 @@ export const api = axios.create({
     headers: {
         'Content-Type': 'application/json',
     },
+    timeout: 30000, // 30 seconds timeout
 });
 
 // Request interceptor to add JWT token
@@ -21,6 +23,7 @@ api.interceptors.request.use(
         return config;
     },
     (error) => {
+        handleError(error);
         return Promise.reject(error);
     }
 );
@@ -29,11 +32,25 @@ api.interceptors.request.use(
 api.interceptors.response.use(
     (response) => response,
     (error) => {
-        if (error.response?.status === 401) {
-            // Token expired or invalid
-            localStorage.removeItem('token');
-            window.location.href = '/login';
+        // Handle network errors
+        if (!error.response) {
+            handleNetworkError();
+            return Promise.reject(error);
         }
+
+        // Handle specific status codes
+        if (error.response?.status === 401) {
+            // Token expired or invalid - handled by error handler
+            handleError(error, false); // Don't show toast, will redirect
+            localStorage.removeItem('token');
+            setTimeout(() => {
+                window.location.href = '/login';
+            }, 1000);
+        } else {
+            // Handle other errors
+            handleError(error);
+        }
+
         return Promise.reject(error);
     }
 );

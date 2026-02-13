@@ -120,8 +120,7 @@ export default function HomeDashboard() {
             {/* Top Navbar */}
             <TopNavbar
                 userName="Enfermeira Silva"
-                userStatus="Disponível"
-                cartCount={0}
+                userStatus="available"
                 notificationCount={3}
             />
 
