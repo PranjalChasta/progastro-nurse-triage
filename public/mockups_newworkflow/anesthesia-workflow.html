@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="pt" class="light-layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workflow Anestesiologia | FR-012 a FR-014</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #7367f0;
+            --secondary: #82868b;
+            --success: #28c76f;
+            --info: #00cfe8;
+            --warning: #ff9f43;
+            --danger: #ea5455;
+            --light: #f6f6f6;
+            --dark: #4b4b4b;
+            --body-color: #6e6b7b;
+            --heading-color: #5e5873;
+            --muted-color: #b9b9c3;
+            --body-bg: #f8f8f8;
+            --card-bg: #ffffff;
+            --border-color: #ebe9f1;
+            --input-border: #d8d6de;
+        }
+        
+        * { font-family: 'Montserrat', Helvetica, Arial, serif; }
+        body { background-color: var(--body-bg); color: var(--body-color); }
+        
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(34, 41, 47, 0.125);
+            border-radius: 0.428rem;
+            box-shadow: 0 4px 24px 0 rgba(34, 41, 47, 0.1);
+        }
+        .card-body { padding: 1.5rem; }
+        .card-header {
+            padding: 1rem 1.5rem;
+            background-color: transparent;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .btn {
+            padding: 0.786rem 1.5rem;
+            font-size: 1rem;
+            line-height: 1;
+            border-radius: 0.358rem;
+            font-weight: 500;
+        }
+        .btn-sm { padding: 0.486rem 1rem; font-size: 0.9rem; }
+        .btn-primary { background-color: var(--primary); border-color: var(--primary); }
+        .btn-success { background-color: var(--success); border-color: var(--success); }
+        .btn-info { background-color: var(--info); border-color: var(--info); }
+        .btn-outline-secondary { color: var(--secondary); border-color: var(--secondary); }
+        .btn-outline-primary { color: var(--primary); border-color: var(--primary); }
+        
+        .form-control, .custom-select {
+            border: 1px solid var(--input-border);
+            border-radius: 0.357rem;
+            padding: 0.438rem 1rem;
+            color: var(--body-color);
+        }
+        
+        .badge { padding: 0.3rem 0.5rem; font-size: 85%; font-weight: 600; border-radius: 0.358rem; }
+        .badge-pill { border-radius: 10rem; }
+        .badge-light-success { background: rgba(40, 199, 111, 0.12); color: var(--success); }
+        .badge-light-warning { background: rgba(255, 159, 67, 0.12); color: var(--warning); }
+        .badge-light-danger { background: rgba(234, 84, 85, 0.12); color: var(--danger); }
+        .badge-light-info { background: rgba(0, 207, 232, 0.12); color: var(--info); }
+        .badge-light-primary { background: rgba(115, 103, 240, 0.12); color: var(--primary); }
+        
+        .page-header {
+            background: linear-gradient(118deg, var(--info), rgba(0, 207, 232, 0.7));
+            color: white;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .page-header h4 { font-weight: 600; margin-bottom: 0; }
+        .breadcrumb { background: transparent; padding: 0; margin: 0; font-size: 0.857rem; }
+        .breadcrumb-item, .breadcrumb-item a { color: rgba(255,255,255,0.8); }
+        .breadcrumb-item.active { color: white; }
+        
+        /* Patient Header */
+        .patient-header {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.428rem;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .patient-avatar {
+            width: 48px;
+            height: 48px;
+            background: rgba(0, 207, 232, 0.12);
+            color: var(--info);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        /* Alert Badge */
+        .alert-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.4rem 0.75rem;
+            border-radius: 0.358rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .alert-badge.allergy {
+            background: rgba(234, 84, 85, 0.15);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+        .alert-badge.risk {
+            background: rgba(255, 159, 67, 0.15);
+            color: var(--warning);
+            border: 1px solid var(--warning);
+        }
+        
+        /* Workflow Tabs */
+        .workflow-tabs {
+            background: var(--card-bg);
+            border-radius: 0.428rem 0.428rem 0 0;
+            border: 1px solid var(--border-color);
+            border-bottom: none;
+        }
+        .workflow-tabs .nav-link {
+            padding: 1rem 1.5rem;
+            border: none;
+            border-bottom: 3px solid transparent;
+            border-radius: 0;
+            color: var(--body-color);
+            font-weight: 500;
+        }
+        .workflow-tabs .nav-link.active {
+            color: var(--info);
+            border-bottom-color: var(--info);
+            background: transparent;
+        }
+        .workflow-tabs .nav-link.completed {
+            color: var(--success);
+        }
+        .workflow-tabs .nav-link.completed::after {
+            content: '✓';
+            margin-left: 0.5rem;
+        }
+        
+        /* ASA/Mallampati Visual Cards */
+        .classification-card {
+            border: 2px solid var(--border-color);
+            border-radius: 0.428rem;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .classification-card:hover {
+            border-color: var(--info);
+        }
+        .classification-card.selected {
+            border-color: var(--info);
+            background: rgba(0, 207, 232, 0.08);
+        }
+        .classification-card .grade {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--heading-color);
+        }
+        .classification-card .description {
+            font-size: 0.85rem;
+            color: var(--body-color);
+        }
+        
+        /* Mallampati Visual */
+        .mallampati-img {
+            width: 80px;
+            height: 80px;
+            background: var(--light);
+            border-radius: 50%;
+            margin: 0 auto 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        
+        /* Medication Administration */
+        .med-card {
+            border: 1px solid var(--border-color);
+            border-radius: 0.428rem;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+        }
+        .med-card .med-name {
+            font-weight: 600;
+            color: var(--heading-color);
+        }
+        .med-card .med-dose {
+            color: var(--info);
+            font-weight: 500;
+        }
+        
+        /* Vitals Monitor */
+        .vitals-monitor {
+            background: #1a1a2e;
+            border-radius: 0.428rem;
+            padding: 1.5rem;
+            color: white;
+        }
+        .vitals-monitor .vital-reading {
+            text-align: center;
+            padding: 0.75rem;
+        }
+        .vitals-monitor .vital-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+        .vitals-monitor .vital-value {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        .vitals-monitor .vital-value.spo2 { color: #00cfe8; }
+        .vitals-monitor .vital-value.hr { color: #28c76f; }
+        .vitals-monitor .vital-value.bp { color: #ff9f43; }
+        .vitals-monitor .vital-value.temp { color: #ea5455; }
+        
+        /* Sedation Plan */
+        .sedation-plan {
+            background: linear-gradient(118deg, var(--info), rgba(0, 207, 232, 0.7));
+            border-radius: 0.428rem;
+            padding: 1.5rem;
+            color: white;
+        }
+        
+        /* Section Title */
+        .section-title {
+            font-weight: 600;
+            color: var(--heading-color);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        /* Custom Radio */
+        .custom-control-input:checked ~ .custom-control-label::before {
+            background-color: var(--info);
+            border-color: var(--info);
+        }
+
+        /* Vital Card (Consulta) */
+        .vital-card {
+            background: var(--light);
+            border-radius: 0.428rem;
+            padding: 1rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .vital-card .value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--heading-color);
+        }
+        .vital-card .label {
+            font-size: 0.8rem;
+            color: var(--muted-color);
+            text-transform: uppercase;
+        }
+        .vital-card.alert {
+            background: rgba(234, 84, 85, 0.1);
+            border: 1px solid var(--danger);
+        }
+        .vital-card.alert .value {
+            color: var(--danger);
+        }
+        .vital-card.warning { background: rgba(255, 159, 67, 0.12); }
+        .vital-card.warning .value { color: var(--warning); }
+        .vital-card.success { background: rgba(40, 199, 111, 0.12); }
+        .vital-card.success .value { color: var(--success); }
+
+        /* MCDT Card */
+        .mcdt-card {
+            border: 1px solid var(--border-color);
+            border-radius: 0.428rem;
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.75rem;
+            background: var(--card-bg);
+            transition: all 0.15s;
+        }
+        .mcdt-card:hover {
+            border-color: var(--info);
+            box-shadow: 0 2px 8px rgba(0, 207, 232, 0.08);
+        }
+        .mcdt-card.verified { border-left: 3px solid var(--success); }
+        .mcdt-card.pending { border-left: 3px solid var(--warning); }
+        .mcdt-card .mcdt-header {
+            display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;
+        }
+        .mcdt-card .mcdt-header .mcdt-title {
+            font-weight: 600; color: var(--heading-color); display: flex; align-items: center;
+        }
+        .mcdt-card .mcdt-body {
+            display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap;
+        }
+        .mcdt-card .mcdt-file-zone {
+            border: 1px dashed var(--border-color); border-radius: 0.358rem;
+            padding: 0.5rem 0.75rem; text-align: center; cursor: pointer;
+            font-size: 0.85rem; color: var(--muted-color); min-width: 140px; transition: all 0.15s;
+        }
+        .mcdt-card .mcdt-file-zone:hover { border-color: var(--info); color: var(--info); }
+        .mcdt-card .mcdt-file-zone.has-file {
+            border-color: var(--success); color: var(--success); background: rgba(40, 199, 111, 0.04);
+        }
+        .mcdt-card .verification-log { font-size: 0.8rem; color: var(--muted-color); margin-top: 0.25rem; }
+
+        /* Verification checklist item */
+        .verif-checklist-item {
+            border: 1px solid var(--border-color); border-radius: 0.428rem;
+            padding: 0.75rem 1rem; margin-bottom: 0.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .verif-checklist-item.checked { border-color: var(--success); background: rgba(40, 199, 111, 0.04); }
+        .verif-checklist-item.unchecked { border-color: var(--warning); background: rgba(255, 159, 67, 0.04); }
+    </style>
+</head>
+<body>
+    <!-- Page Header -->
+    <div class="page-header">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html"><i data-feather="home" style="width:14px;height:14px;"></i></a></li>
+                <li class="breadcrumb-item"><a href="episode-list.html">Episódios</a></li>
+                <li class="breadcrumb-item active">Workflow Anestesiologia</li>
+            </ol>
+        </nav>
+        <div class="d-flex justify-content-between align-items-center">
+            <h4><i data-feather="zap" class="mr-2"></i>Workflow Anestesiologia</h4>
+            <span class="badge" style="background: rgba(255,255,255,0.2);">FR-012 a FR-014</span>
+        </div>
+    </div>
+
+    <div class="container-fluid px-4">
+        <!-- Patient Header with Alerts -->
+        <div class="patient-header">
+            <div class="row align-items-center">
+                <div class="col-md-5">
+                    <div class="d-flex align-items-center">
+                        <div class="patient-avatar mr-3">AF</div>
+                        <div>
+                            <h5 class="mb-1" style="color: var(--heading-color); font-weight: 600;">ALBERTO FERREIRA DA SILVA</h5>
+                            <div class="text-muted">
+                                <span class="mr-2">#613682</span>
+                                <span class="mr-2">• 76 anos, M</span>
+                                <span class="mr-2">• 78kg, 172cm</span>
+                                <span>• IMC 26.4</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="d-flex gap-2 flex-wrap">
+                        <span class="alert-badge allergy mr-2">
+                            <i data-feather="alert-triangle" style="width:14px;height:14px;" class="mr-1"></i>
+                            Penicilina - Anafilaxia
+                        </span>
+                        <span class="alert-badge risk mr-2">
+                            <i data-feather="activity" style="width:14px;height:14px;" class="mr-1"></i>
+                            ASA II
+                        </span>
+                        <span class="alert-badge risk">
+                            <i data-feather="droplet" style="width:14px;height:14px;" class="mr-1"></i>
+                            Diabético (DM2)
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-2 text-right">
+                    <span class="badge badge-light-info badge-pill">Em Procedimento</span>
+                    <div class="text-muted small mt-1">Sala 2 • Colonoscopia</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Workflow Tabs -->
+        <ul class="nav workflow-tabs" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link" id="tab-consulta-link" data-toggle="tab" href="#tab-consulta">
+                    <i data-feather="file-text" style="width:18px;height:18px;" class="mr-2"></i>
+                    Consulta Pré-Exame
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link completed" id="tab-pre-assessment-link" data-toggle="tab" href="#tab-pre-assessment">
+                    <i data-feather="clipboard" style="width:18px;height:18px;" class="mr-2"></i>
+                    Avaliação Pré-Sedação
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link completed" id="tab-signin-link" data-toggle="tab" href="#tab-signin">
+                    <i data-feather="log-in" style="width:18px;height:18px;" class="mr-2"></i>
+                    Sign-In Anestésico
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" id="tab-intra-link" data-toggle="tab" href="#tab-intra">
+                    <i data-feather="activity" style="width:18px;height:18px;" class="mr-2"></i>
+                    Intra-Procedimento
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="tab-post-link" data-toggle="tab" href="#tab-post">
+                    <i data-feather="check-circle" style="width:18px;height:18px;" class="mr-2"></i>
+                    Pós-Sedação
+                </a>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="card" style="border-top-left-radius: 0; border-top-right-radius: 0;">
+            <div class="card-body">
+                <div class="tab-content">
+                    <!-- Tab: Consulta Pré-Exame (Read-only from consultation-edit.html) -->
+                    <div class="tab-pane fade" id="tab-consulta">
+                        <h5 class="section-title">
+                            <i data-feather="file-text" class="mr-2" style="color: var(--info);"></i>
+                            Resumo da Consulta Pré-Exame
+                            <span class="badge badge-light-secondary ml-2">Apenas Leitura</span>
+                        </h5>
+                        
+                        <div class="alert alert-info mb-4">
+                            <i data-feather="info" class="mr-2"></i>
+                            Informação recolhida durante a <strong>Consulta de Pré-Exame</strong> (FR-006). Estes dados servem de referência para a avaliação do dia do exame.
+                        </div>
+
+                        <div class="row">
+                            <!-- Left Column -->
+                            <div class="col-lg-6">
+                                <!-- Dados Gerais Card -->
+                                <div class="card mb-3">
+                                    <div class="card-header py-2">
+                                        <strong><i data-feather="user" class="mr-2" style="width:16px;height:16px;"></i>Dados Gerais</strong>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row mb-2">
+                                            <div class="col-4 text-center">
+                                                <div class="vital-card">
+                                                    <div class="value">78</div>
+                                                    <div class="label">Peso (kg)</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-4 text-center">
+                                                <div class="vital-card">
+                                                    <div class="value">172</div>
+                                                    <div class="label">Altura (cm)</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-4 text-center">
+                                                <div class="vital-card">
+                                                    <div class="value">26.4</div>
+                                                    <div class="label">IMC</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="text-center mb-3">
+                                            <span class="badge badge-light-warning badge-pill px-3 py-1">Excesso de Peso</span>
+                                        </div>
+                                        <table class="table table-sm table-borderless mb-0">
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-muted" style="width:40%;">Hábitos Intestinais</td>
+                                                    <td><strong>Irregular</strong></td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-muted">Hábitos Alcoólicos</td>
+                                                    <td><strong>Ocasional</strong></td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-muted">Hábitos Tabágicos</td>
+                                                    <td><strong>Ex-fumador</strong></td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-muted">Dieta Especial</td>
+                                                    <td><strong>Diabético - evitar açúcares simples</strong></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <!-- Alergias Card -->
+                                <div class="card mb-3" style="border-left: 4px solid var(--danger);">
+                                    <div class="card-header py-2 d-flex justify-content-between align-items-center">
+                                        <strong><i data-feather="alert-triangle" class="mr-2" style="width:16px;height:16px; color: var(--danger);"></i>Alergias</strong>
+                                        <span class="badge badge-light-danger">1 Alergia Grave</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="alert" style="background: rgba(234, 84, 85, 0.08); border: 1px solid var(--danger); border-radius: 0.358rem;">
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <strong style="color: var(--danger);"><i data-feather="alert-circle" style="width:14px;height:14px;" class="mr-1"></i>Penicilina e derivados</strong>
+                                                <span class="badge badge-danger">GRAVE</span>
+                                            </div>
+                                            <p class="text-muted small mb-1">Tipo: Medicamentosa | Reação: Anafilaxia documentada em 2018</p>
+                                            <p class="text-muted small mb-0">Evitar todos os beta-lactâmicos.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Column -->
+                            <div class="col-lg-6">
+                                <!-- Patologias & Antecedentes Card -->
+                                <div class="card mb-3">
+                                    <div class="card-header py-2">
+                                        <strong><i data-feather="book-open" class="mr-2" style="width:16px;height:16px;"></i>Patologias e Antecedentes</strong>
+                                    </div>
+                                    <div class="card-body">
+                                        <p class="text-muted small mb-2 text-uppercase font-weight-bold">Patologias Registadas</p>
+                                        <div class="mb-3">
+                                            <span class="badge badge-pill mr-1 mb-1" style="background: rgba(0, 207, 232, 0.12); color: var(--info); padding: 0.4rem 0.75rem;">Hipertensão Arterial <span class="ml-1" style="opacity:0.7;">Controlada</span></span>
+                                            <span class="badge badge-pill mr-1 mb-1" style="background: rgba(255, 159, 67, 0.12); color: var(--warning); padding: 0.4rem 0.75rem;">Diabetes Mellitus tipo 2 <span class="ml-1" style="opacity:0.7;">Monitorizar</span></span>
+                                            <span class="badge badge-pill mr-1 mb-1" style="background: rgba(40, 199, 111, 0.12); color: var(--success); padding: 0.4rem 0.75rem;">DPOC <span class="ml-1" style="opacity:0.7;">Estável</span></span>
+                                        </div>
+                                        <p class="text-muted small mb-2 text-uppercase font-weight-bold">Outros Antecedentes</p>
+                                        <div class="mb-3">
+                                            <span class="badge badge-light-primary badge-pill mr-1 mb-1" style="padding: 0.35rem 0.65rem;">Dislipidemia</span>
+                                            <span class="badge badge-light-primary badge-pill mr-1 mb-1" style="padding: 0.35rem 0.65rem;">HTA</span>
+                                        </div>
+                                        <p class="text-muted small mb-2 text-uppercase font-weight-bold">Antecedentes Familiares</p>
+                                        <div class="mb-3">
+                                            <span class="badge badge-light-secondary badge-pill mr-1 mb-1" style="padding: 0.35rem 0.65rem;">Ca Colon — Nega</span>
+                                            <span class="badge badge-light-secondary badge-pill mr-1 mb-1" style="padding: 0.35rem 0.65rem;">Ca Gástrico — Nega</span>
+                                        </div>
+                                        <p class="text-muted small mb-2 text-uppercase font-weight-bold">Cirurgias Prévias</p>
+                                        <p class="mb-0">Intestino (devido neoplasia) - 2003</p>
+                                    </div>
+                                </div>
+
+                                <!-- Medicação & Suspensões Card -->
+                                <div class="card mb-3">
+                                    <div class="card-header py-2 d-flex justify-content-between align-items-center">
+                                        <strong><i data-feather="thermometer" class="mr-2" style="width:16px;height:16px;"></i>Medicação e Suspensões</strong>
+                                        <span class="badge badge-light-warning">2 Suspensas</span>
+                                    </div>
+                                    <div class="card-body p-0">
+                                        <div class="table-responsive">
+                                            <table class="table table-sm mb-0">
+                                                <thead class="thead-light">
+                                                    <tr>
+                                                        <th>Medicamento</th>
+                                                        <th>Dose</th>
+                                                        <th>Freq.</th>
+                                                        <th>Estado</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>Lisinopril</td>
+                                                        <td>20mg</td>
+                                                        <td>1x/dia</td>
+                                                        <td><span class="badge badge-light-success">Ativo</span></td>
+                                                    </tr>
+                                                    <tr style="background: rgba(255, 159, 67, 0.06);">
+                                                        <td><strong>Metformina</strong></td>
+                                                        <td>850mg</td>
+                                                        <td>2x/dia</td>
+                                                        <td>
+                                                            <span class="badge badge-light-warning">Suspensa</span>
+                                                            <div class="text-muted small">1 dia antes</div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Atorvastatina</td>
+                                                        <td>20mg</td>
+                                                        <td>1x/dia</td>
+                                                        <td><span class="badge badge-light-success">Ativo</span></td>
+                                                    </tr>
+                                                    <tr style="background: rgba(255, 159, 67, 0.06);">
+                                                        <td><strong>AAS</strong></td>
+                                                        <td>100mg</td>
+                                                        <td>1x/dia</td>
+                                                        <td>
+                                                            <span class="badge badge-light-warning">Suspensa</span>
+                                                            <div class="text-muted small">3 dias antes</div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Omeprazol</td>
+                                                        <td>20mg</td>
+                                                        <td>1x/dia</td>
+                                                        <td><span class="badge badge-light-success">Ativo</span></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Preparação Card (Full Width) -->
+                        <div class="card mb-3">
+                            <div class="card-header py-2">
+                                <strong><i data-feather="clipboard" class="mr-2" style="width:16px;height:16px;"></i>Preparação para o Exame</strong>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <table class="table table-sm table-borderless mb-0">
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-muted">Tipo</td>
+                                                    <td><strong>Plenvu</strong></td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-muted">Dias de Dieta</td>
+                                                    <td><strong>3 dias</strong></td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-muted">Dieta (Preparação)</td>
+                                                    <td><strong>Dieta líquida</strong></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <table class="table table-sm table-borderless mb-0">
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-muted">1.ª Toma</td>
+                                                    <td><strong>19:00</strong></td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-muted">2.ª Toma</td>
+                                                    <td><strong>06:00</strong></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p class="text-muted small mb-1 mt-2 text-uppercase font-weight-bold">Auxiliares</p>
+                                        <span class="badge badge-light-primary badge-pill mr-1" style="padding: 0.35rem 0.65rem;">Dulcolax</span>
+                                        <span class="badge badge-light-primary badge-pill mr-1" style="padding: 0.35rem 0.65rem;">Movicoil</span>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p class="text-muted small mb-2 text-uppercase font-weight-bold">Instruções Entregues</p>
+                                        <div class="mb-1"><i data-feather="check-circle" style="width:14px;height:14px; color: var(--success);" class="mr-1"></i> Folheto informativo de dieta</div>
+                                        <div class="mb-1"><i data-feather="check-circle" style="width:14px;height:14px; color: var(--success);" class="mr-1"></i> Instruções de toma da preparação</div>
+                                        <div class="mb-1"><i data-feather="check-circle" style="width:14px;height:14px; color: var(--success);" class="mr-1"></i> Contactos de emergência</div>
+                                        <div class="mt-3">
+                                            <p class="text-muted small mb-1 text-uppercase font-weight-bold">Confirmação Telefónica</p>
+                                            <span class="badge badge-light-success badge-pill px-3 py-1">
+                                                <i data-feather="phone" style="width:12px;height:12px;" class="mr-1"></i>
+                                                Confirmada — 14/12/2025 às 14:30
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Observações Card (Full Width) -->
+                        <div class="card mb-3">
+                            <div class="card-header py-2">
+                                <strong><i data-feather="edit-3" class="mr-2" style="width:16px;height:16px;"></i>Observações da Consulta Pré-Exame</strong>
+                            </div>
+                            <div class="card-body">
+                                <div class="bg-light p-3 rounded" style="border-left: 4px solid var(--info);">
+                                    <p class="mb-0">Paciente com DM2 controlado e HTA medicada. Preparação intestinal com Plenvu. 
+                                    Suspensão de Metformina 1 dia antes e AAS 3 dias antes por risco hemorrágico (possível polipectomia). 
+                                    Alergia grave a Penicilina — evitar beta-lactâmicos. Verificar glicemia capilar no dia do exame.</p>
+                                </div>
+                                <div class="mt-3 text-muted small">
+                                    <i data-feather="user" style="width:12px;height:12px;" class="mr-1"></i>
+                                    <strong>Registado por:</strong> Enf.ª Ana Silva
+                                    <span class="mx-2">|</span>
+                                    <i data-feather="calendar" style="width:12px;height:12px;" class="mr-1"></i>
+                                    <strong>Data:</strong> 10/12/2025 às 11:00
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-warning mt-3">
+                            <i data-feather="alert-circle" class="mr-2"></i>
+                            <strong>Nota:</strong> Estes dados foram recolhidos na consulta de pré-exame. Confirme a avaliação no dia do procedimento no separador <strong>Avaliação Pré-Sedação</strong>.
+                        </div>
+
+                        <!-- Anexos e Documentação (from consultation-edit) -->
+                        <hr class="my-4">
+                        <h5 class="section-title">
+                            <i data-feather="file-text" class="mr-2" style="color: var(--info);"></i>
+                            Anexos e Documentação
+                        </h5>
+
+                        <div class="alert alert-info d-flex align-items-center mb-4">
+                            <i data-feather="info" class="mr-2"></i>
+                            <span>Cada MCDT tem uma zona de verificação e anexo. Ao marcar "Verificado", o utilizador autenticado e a data/hora são registados automaticamente.</span>
+                        </div>
+
+                        <!-- Summary Progress -->
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="font-weight-bold" style="color: var(--heading-color);">Progresso de Verificações</span>
+                                <span class="font-weight-bold" style="color: var(--success);">3 / 5 verificados</span>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar" style="width: 60%; background: var(--success);"></div>
+                            </div>
+                        </div>
+
+                        <!-- MCDTs as Cards -->
+                        <h6 class="font-weight-bold mb-3" style="color: var(--heading-color);">
+                            <i data-feather="activity" style="width:16px;height:16px;" class="mr-1"></i>
+                            Métodos Auxiliares de Diagnóstico (MCDTs)
+                        </h6>
+
+                        <!-- Add MCDT -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <select class="form-control" id="aw_selectMcdtConsulta">
+                                    <option value="">Adicionar MCDT...</option>
+                                    <option>Análises Clínicas</option>
+                                    <option>ECG (Eletrocardiograma)</option>
+                                    <option>Rx Tórax</option>
+                                    <option>Ecocardiograma</option>
+                                    <option>Espirometria</option>
+                                    <option>Hemograma Completo</option>
+                                    <option>Coagulação (INR/aPTT)</option>
+                                    <option>Bioquímica (Glicose, Ureia, Creatinina)</option>
+                                    <option>Função Hepática</option>
+                                    <option>Ionograma</option>
+                                    <option>Gasimetria</option>
+                                    <option>Prova de Esforço</option>
+                                    <option>TAC</option>
+                                    <option>RMN</option>
+                                    <option>Ecografia Abdominal</option>
+                                    <option>Outro</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" placeholder="Notas...">
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-info btn-block">
+                                    <i data-feather="plus" style="width:16px;height:16px;" class="mr-1"></i>
+                                    Adicionar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- MCDT Card: ECG -->
+                        <div class="mcdt-card verified">
+                            <div class="mcdt-header">
+                                <div class="mcdt-title">
+                                    <i data-feather="activity" style="width:18px;height:18px;color:var(--info);" class="mr-2"></i>
+                                    ECG (Eletrocardiograma)
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="badge badge-light-success mr-2">Verificado</span>
+                                    <button class="btn btn-sm btn-outline-danger"><i data-feather="trash-2" style="width:14px;height:14px;"></i></button>
+                                </div>
+                            </div>
+                            <div class="mcdt-body">
+                                <div class="flex-grow-1">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <div class="custom-control custom-checkbox mr-3">
+                                            <input type="checkbox" class="custom-control-input" id="aw_mcdt_ecg_verif" checked>
+                                            <label class="custom-control-label font-weight-bold" for="aw_mcdt_ecg_verif">Verificado</label>
+                                        </div>
+                                    </div>
+                                    <div class="verification-log">
+                                        <i data-feather="user" style="width:12px;height:12px;"></i> Enf. Ana Santos &bull; 15/12/2025 11:45
+                                    </div>
+                                    <div class="mt-2">
+                                        <small class="text-muted"><strong>Notas:</strong> Ritmo sinusal normal. Sem alterações significativas.</small>
+                                    </div>
+                                </div>
+                                <div class="mcdt-file-zone has-file">
+                                    <i data-feather="file-text" style="width:20px;height:20px;"></i>
+                                    <div class="small mt-1">ECG_20251210.pdf</div>
+                                    <div class="small">856 KB</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MCDT Card: Análises Clínicas -->
+                        <div class="mcdt-card verified">
+                            <div class="mcdt-header">
+                                <div class="mcdt-title">
+                                    <i data-feather="droplet" style="width:18px;height:18px;color:var(--danger);" class="mr-2"></i>
+                                    Análises Clínicas
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="badge badge-light-success mr-2">Verificado</span>
+                                    <button class="btn btn-sm btn-outline-danger"><i data-feather="trash-2" style="width:14px;height:14px;"></i></button>
+                                </div>
+                            </div>
+                            <div class="mcdt-body">
+                                <div class="flex-grow-1">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <div class="custom-control custom-checkbox mr-3">
+                                            <input type="checkbox" class="custom-control-input" id="aw_mcdt_analises_verif" checked>
+                                            <label class="custom-control-label font-weight-bold" for="aw_mcdt_analises_verif">Verificado</label>
+                                        </div>
+                                    </div>
+                                    <div class="verification-log">
+                                        <i data-feather="user" style="width:12px;height:12px;"></i> Enf. Ana Santos &bull; 15/12/2025 11:46
+                                    </div>
+                                    <div class="mt-2">
+                                        <small class="text-muted"><strong>Notas:</strong> Hemograma, coagulação, bioquímica. Valores dentro da normalidade.</small>
+                                    </div>
+                                </div>
+                                <div class="mcdt-file-zone has-file">
+                                    <i data-feather="file-text" style="width:20px;height:20px;"></i>
+                                    <div class="small mt-1">Analises_Pre_Op.pdf</div>
+                                    <div class="small">1.2 MB</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MCDT Card: Rx Tórax (pending) -->
+                        <div class="mcdt-card pending">
+                            <div class="mcdt-header">
+                                <div class="mcdt-title">
+                                    <i data-feather="image" style="width:18px;height:18px;color:var(--warning);" class="mr-2"></i>
+                                    Rx Tórax
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="badge badge-light-warning mr-2">Pendente</span>
+                                    <button class="btn btn-sm btn-outline-danger"><i data-feather="trash-2" style="width:14px;height:14px;"></i></button>
+                                </div>
+                            </div>
+                            <div class="mcdt-body">
+                                <div class="flex-grow-1">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <div class="custom-control custom-checkbox mr-3">
+                                            <input type="checkbox" class="custom-control-input" id="aw_mcdt_rx_verif">
+                                            <label class="custom-control-label font-weight-bold" for="aw_mcdt_rx_verif">Verificado</label>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2">
+                                        <small class="text-muted"><strong>Notas:</strong> Solicitado — aguarda resultado</small>
+                                    </div>
+                                </div>
+                                <div class="mcdt-file-zone">
+                                    <i data-feather="upload" style="width:20px;height:20px;"></i>
+                                    <div class="small mt-1">Anexar ficheiro</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- Verificações Obrigatórias (non-MCDT) -->
+                        <h6 class="font-weight-bold mb-3" style="color: var(--heading-color);">
+                            <i data-feather="check-square" style="width:16px;height:16px;" class="mr-1"></i>
+                            Verificações Obrigatórias
+                        </h6>
+
+                        <div class="verif-checklist-item checked">
+                            <div class="d-flex align-items-center">
+                                <div class="custom-control custom-checkbox mr-3">
+                                    <input type="checkbox" class="custom-control-input" id="aw_vcheck_consentimento" checked>
+                                    <label class="custom-control-label" for="aw_vcheck_consentimento"></label>
+                                </div>
+                                <div>
+                                    <div class="font-weight-bold">Consentimento Informado</div>
+                                    <small class="text-muted">Documento de consentimento assinado pelo paciente</small>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="badge badge-light-success">Verificado</span>
+                                <div class="text-muted small mt-1">15/12/2025 11:43 — Enf. Ana Santos</div>
+                            </div>
+                        </div>
+
+                        <div class="verif-checklist-item unchecked">
+                            <div class="d-flex align-items-center">
+                                <div class="custom-control custom-checkbox mr-3">
+                                    <input type="checkbox" class="custom-control-input" id="aw_vcheck_preparacao">
+                                    <label class="custom-control-label" for="aw_vcheck_preparacao"></label>
+                                </div>
+                                <div>
+                                    <div class="font-weight-bold">Instruções de Preparação Entregues</div>
+                                    <small class="text-muted">Instruções de preparação para o exame entregues e explicadas ao paciente</small>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="badge badge-light-warning">Pendente</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Avaliação Pré-Sedação (FR-012) -->
+                    <div class="tab-pane fade" id="tab-pre-assessment">
+                        <h5 class="section-title">
+                            <i data-feather="clipboard" class="mr-2" style="color: var(--info);"></i>
+                            Avaliação Pré-Sedação (FR-012)
+                        </h5>
+                        
+                        <div class="row">
+                            <!-- ASA Classification -->
+                            <div class="col-lg-6 mb-4">
+                                <h6 class="font-weight-bold mb-3">Classificação ASA</h6>
+                                <div class="row">
+                                    <div class="col-6 col-md-4 mb-2">
+                                        <div class="classification-card">
+                                            <div class="grade">I</div>
+                                            <div class="description">Saudável</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-4 mb-2">
+                                        <div class="classification-card selected">
+                                            <div class="grade">II</div>
+                                            <div class="description">Doença sistémica ligeira</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-4 mb-2">
+                                        <div class="classification-card">
+                                            <div class="grade">III</div>
+                                            <div class="description">Doença sistémica grave</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-4 mb-2">
+                                        <div class="classification-card">
+                                            <div class="grade">IV</div>
+                                            <div class="description">Ameaça constante de vida</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-4 mb-2">
+                                        <div class="classification-card">
+                                            <div class="grade">V</div>
+                                            <div class="description">Moribundo</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mallampati -->
+                            <div class="col-lg-6 mb-4">
+                                <h6 class="font-weight-bold mb-3">Classificação de Mallampati</h6>
+                                <div class="row">
+                                    <div class="col-3">
+                                        <div class="classification-card">
+                                            <div class="mallampati-img">I</div>
+                                            <div class="description">Palato, úvula, pilares</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-3">
+                                        <div class="classification-card selected">
+                                            <div class="mallampati-img">II</div>
+                                            <div class="description">Palato, úvula parcial</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-3">
+                                        <div class="classification-card">
+                                            <div class="mallampati-img">III</div>
+                                            <div class="description">Palato mole, base úvula</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-3">
+                                        <div class="classification-card">
+                                            <div class="mallampati-img">IV</div>
+                                            <div class="description">Apenas palato duro</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Abertura Bucal</label>
+                                    <select class="form-control">
+                                        <option selected>> 3 dedos (Normal)</option>
+                                        <option>2-3 dedos (Limitada)</option>
+                                        <option>< 2 dedos (Muito limitada)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Distância Tireomentoniana</label>
+                                    <select class="form-control">
+                                        <option selected>> 6.5cm (Normal)</option>
+                                        <option>6-6.5cm (Limitada)</option>
+                                        <option>< 6cm (Reduzida)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Mobilidade Cervical</label>
+                                    <select class="form-control">
+                                        <option selected>Normal</option>
+                                        <option>Limitada</option>
+                                        <option>Muito Limitada</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Via Aérea Difícil Prevista?</label>
+                                    <div class="custom-control custom-radio">
+                                        <input type="radio" class="custom-control-input" id="vad1" name="vad" checked>
+                                        <label class="custom-control-label" for="vad1">Não</label>
+                                    </div>
+                                    <div class="custom-control custom-radio">
+                                        <input type="radio" class="custom-control-input" id="vad2" name="vad">
+                                        <label class="custom-control-label" for="vad2">Sim - Preparar equipamento alternativo</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Problemas com Anestesias Anteriores?</label>
+                                    <div class="custom-control custom-radio">
+                                        <input type="radio" class="custom-control-input" id="prob1" name="prob" checked>
+                                        <label class="custom-control-label" for="prob1">Não</label>
+                                    </div>
+                                    <div class="custom-control custom-radio">
+                                        <input type="radio" class="custom-control-input" id="prob2" name="prob">
+                                        <label class="custom-control-label" for="prob2">Sim (especificar em notas)</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sedation Plan -->
+                        <div class="sedation-plan mt-4">
+                            <h6 class="font-weight-bold mb-3">
+                                <i data-feather="zap" class="mr-2"></i>
+                                Plano de Sedação Proposto
+                            </h6>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label class="small">Tipo de Sedação</label>
+                                    <select class="form-control">
+                                        <option>Sedação Consciente</option>
+                                        <option selected>Sedação Profunda</option>
+                                        <option>Anestesia Geral</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="small">Fármaco Principal</label>
+                                    <select class="form-control">
+                                        <option selected>Propofol</option>
+                                        <option>Midazolam + Fentanil</option>
+                                        <option>Etomidato</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="small">Dose Estimada</label>
+                                    <input type="text" class="form-control" value="150-200mg indução + bolus">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Sign-In Anestésico (FR-013) -->
+                    <div class="tab-pane fade" id="tab-signin">
+                        <h5 class="section-title">
+                            <i data-feather="log-in" class="mr-2" style="color: var(--info);"></i>
+                            Sign-In Anestésico (FR-013)
+                        </h5>
+                        
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <div class="alert alert-info mb-4">
+                                    <i data-feather="info" class="mr-2"></i>
+                                    Verificações obrigatórias antes de iniciar sedação
+                                </div>
+
+                                <div class="mb-4">
+                                    <div class="custom-control custom-checkbox mb-2">
+                                        <input type="checkbox" class="custom-control-input" id="c1" checked>
+                                        <label class="custom-control-label" for="c1">Confirma identidade do paciente</label>
+                                    </div>
+                                    <div class="custom-control custom-checkbox mb-2">
+                                        <input type="checkbox" class="custom-control-input" id="c2" checked>
+                                        <label class="custom-control-label" for="c2">Confirma alergias conhecidas</label>
+                                    </div>
+                                    <div class="custom-control custom-checkbox mb-2">
+                                        <input type="checkbox" class="custom-control-input" id="c3" checked>
+                                        <label class="custom-control-label" for="c3">Jejum adequado (≥6h sólidos, ≥2h líquidos)</label>
+                                    </div>
+                                    <div class="custom-control custom-checkbox mb-2">
+                                        <input type="checkbox" class="custom-control-input" id="c4" checked>
+                                        <label class="custom-control-label" for="c4">Acesso venoso funcional</label>
+                                    </div>
+                                    <div class="custom-control custom-checkbox mb-2">
+                                        <input type="checkbox" class="custom-control-input" id="c5" checked>
+                                        <label class="custom-control-label" for="c5">Monitorização completa (ECG, SpO2, NIBP)</label>
+                                    </div>
+                                    <div class="custom-control custom-checkbox mb-2">
+                                        <input type="checkbox" class="custom-control-input" id="c6" checked>
+                                        <label class="custom-control-label" for="c6">Material de reanimação disponível</label>
+                                    </div>
+                                    <div class="custom-control custom-checkbox mb-2">
+                                        <input type="checkbox" class="custom-control-input" id="c7" checked>
+                                        <label class="custom-control-label" for="c7">Oxigénio e aspiração funcionais</label>
+                                    </div>
+                                    <div class="custom-control custom-checkbox mb-2">
+                                        <input type="checkbox" class="custom-control-input" id="c8" checked>
+                                        <label class="custom-control-label" for="c8">Fármacos de emergência preparados</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h6 class="font-weight-bold">Sinais Vitais Basais</h6>
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label class="small">PA</label>
+                                                    <input type="text" class="form-control" value="145/85">
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label class="small">FC</label>
+                                                    <input type="text" class="form-control" value="78">
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label class="small">SpO2</label>
+                                                    <input type="text" class="form-control" value="97%">
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label class="small">FR</label>
+                                                    <input type="text" class="form-control" value="16/min">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <small class="text-muted">08:10 - Pré-sedação</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Intra-Procedimento (FR-014) -->
+                    <div class="tab-pane fade show active" id="tab-intra">
+                        <h5 class="section-title">
+                            <i data-feather="activity" class="mr-2" style="color: var(--info);"></i>
+                            Monitorização Intra-Procedimento (FR-014)
+                        </h5>
+                        
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <!-- Vitals Monitor -->
+                                <div class="vitals-monitor mb-4">
+                                    <div class="row">
+                                        <div class="col-3">
+                                            <div class="vital-reading">
+                                                <div class="vital-label">SpO2</div>
+                                                <div class="vital-value spo2">98%</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-3">
+                                            <div class="vital-reading">
+                                                <div class="vital-label">FC</div>
+                                                <div class="vital-value hr">72</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-3">
+                                            <div class="vital-reading">
+                                                <div class="vital-label">PA</div>
+                                                <div class="vital-value bp">135/82</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-3">
+                                            <div class="vital-reading">
+                                                <div class="vital-label">EtCO2</div>
+                                                <div class="vital-value temp">38</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-center mt-2">
+                                        <small style="opacity:0.7;">Última atualização: 08:35 • Duração: 19 min</small>
+                                    </div>
+                                </div>
+
+                                <!-- Medication Administration -->
+                                <h6 class="font-weight-bold mb-3">Fármacos Administrados</h6>
+                                <div class="row mb-4">
+                                    <div class="col-md-3">
+                                        <input type="text" class="form-control" placeholder="Fármaco">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <input type="text" class="form-control" placeholder="Dose">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <input type="time" class="form-control">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <select class="form-control">
+                                            <option>IV Bolus</option>
+                                            <option>IV Perfusão</option>
+                                            <option>IM</option>
+                                            <option>SC</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <button class="btn btn-info btn-block">
+                                            <i data-feather="plus" style="width:16px;height:16px;"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="med-card">
+                                    <div class="row align-items-center">
+                                        <div class="col-3">
+                                            <div class="med-name">Propofol</div>
+                                        </div>
+                                        <div class="col-2">
+                                            <div class="med-dose">150mg</div>
+                                        </div>
+                                        <div class="col-2">
+                                            <span class="text-muted">08:16</span>
+                                        </div>
+                                        <div class="col-2">
+                                            <span class="badge badge-light-info">Indução</span>
+                                        </div>
+                                        <div class="col-3 text-right">
+                                            <button class="btn btn-sm btn-outline-primary"><i data-feather="edit" style="width:14px;height:14px;"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="med-card">
+                                    <div class="row align-items-center">
+                                        <div class="col-3">
+                                            <div class="med-name">Propofol</div>
+                                        </div>
+                                        <div class="col-2">
+                                            <div class="med-dose">30mg</div>
+                                        </div>
+                                        <div class="col-2">
+                                            <span class="text-muted">08:25</span>
+                                        </div>
+                                        <div class="col-2">
+                                            <span class="badge badge-light-primary">Bolus</span>
+                                        </div>
+                                        <div class="col-3 text-right">
+                                            <button class="btn btn-sm btn-outline-primary"><i data-feather="edit" style="width:14px;height:14px;"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="med-card">
+                                    <div class="row align-items-center">
+                                        <div class="col-3">
+                                            <div class="med-name">Buscopan</div>
+                                        </div>
+                                        <div class="col-2">
+                                            <div class="med-dose">20mg</div>
+                                        </div>
+                                        <div class="col-2">
+                                            <span class="text-muted">08:30</span>
+                                        </div>
+                                        <div class="col-2">
+                                            <span class="badge badge-light-warning">Antiespasm.</span>
+                                        </div>
+                                        <div class="col-3 text-right">
+                                            <button class="btn btn-sm btn-outline-primary"><i data-feather="edit" style="width:14px;height:14px;"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Vitals Timeline -->
+                                <h6 class="font-weight-bold mb-3 mt-4">Registo de Sinais Vitais (a cada 5 min)</h6>
+                                <div class="table-responsive">
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Hora</th>
+                                                <th>SpO2</th>
+                                                <th>FC</th>
+                                                <th>PA</th>
+                                                <th>EtCO2</th>
+                                                <th>Obs</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>08:16</td>
+                                                <td>97%</td>
+                                                <td>78</td>
+                                                <td>145/85</td>
+                                                <td>36</td>
+                                                <td><span class="badge badge-light-info">Início sedação</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>08:21</td>
+                                                <td>98%</td>
+                                                <td>72</td>
+                                                <td>138/82</td>
+                                                <td>37</td>
+                                                <td></td>
+                                            </tr>
+                                            <tr>
+                                                <td>08:26</td>
+                                                <td>99%</td>
+                                                <td>70</td>
+                                                <td>135/80</td>
+                                                <td>38</td>
+                                                <td></td>
+                                            </tr>
+                                            <tr>
+                                                <td>08:31</td>
+                                                <td>98%</td>
+                                                <td>68</td>
+                                                <td>132/78</td>
+                                                <td>38</td>
+                                                <td></td>
+                                            </tr>
+                                            <tr class="table-active">
+                                                <td>08:36</td>
+                                                <td>98%</td>
+                                                <td>72</td>
+                                                <td>135/82</td>
+                                                <td>38</td>
+                                                <td><span class="badge badge-light-success">Atual</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4">
+                                <!-- Oxygen Delivery -->
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <strong>Suporte Ventilatório</strong>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Via de O2</label>
+                                            <select class="form-control">
+                                                <option>Ar ambiente</option>
+                                                <option selected>Cânula nasal</option>
+                                                <option>Máscara facial</option>
+                                                <option>Máscara c/ reservatório</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">FiO2 / Débito</label>
+                                            <input type="text" class="form-control" value="3 L/min">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Intercurrences -->
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <strong>Intercorrências</strong>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="custom-control custom-checkbox mb-2">
+                                            <input type="checkbox" class="custom-control-input" id="int1">
+                                            <label class="custom-control-label" for="int1">Dessaturação</label>
+                                        </div>
+                                        <div class="custom-control custom-checkbox mb-2">
+                                            <input type="checkbox" class="custom-control-input" id="int2">
+                                            <label class="custom-control-label" for="int2">Hipotensão</label>
+                                        </div>
+                                        <div class="custom-control custom-checkbox mb-2">
+                                            <input type="checkbox" class="custom-control-input" id="int3">
+                                            <label class="custom-control-label" for="int3">Bradicardia</label>
+                                        </div>
+                                        <div class="custom-control custom-checkbox mb-2">
+                                            <input type="checkbox" class="custom-control-input" id="int4">
+                                            <label class="custom-control-label" for="int4">Agitação/Movimento</label>
+                                        </div>
+                                        <div class="custom-control custom-checkbox mb-2">
+                                            <input type="checkbox" class="custom-control-input" id="int5">
+                                            <label class="custom-control-label" for="int5">Laringospasmo</label>
+                                        </div>
+                                        <div class="form-group mt-3">
+                                            <label class="small">Notas</label>
+                                            <textarea class="form-control" rows="2" placeholder="Descrever intercorrências..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Quick Actions -->
+                                <button class="btn btn-info btn-block mb-2">
+                                    <i data-feather="plus" style="width:16px;height:16px;" class="mr-1"></i>
+                                    Registar Vitais
+                                </button>
+                                <button class="btn btn-outline-primary btn-block">
+                                    <i data-feather="pause" style="width:16px;height:16px;" class="mr-1"></i>
+                                    Fim Sedação
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Pós-Sedação -->
+                    <div class="tab-pane fade" id="tab-post">
+                        <h5 class="section-title">
+                            <i data-feather="check-circle" class="mr-2" style="color: var(--success);"></i>
+                            Avaliação Pós-Sedação
+                        </h5>
+                        
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <strong>Resumo da Sedação</strong>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label class="small text-muted">Duração Total</label>
+                                                    <div class="font-weight-bold">26 minutos</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label class="small text-muted">Nível Sedação Máx.</label>
+                                                    <div class="font-weight-bold">Profunda (RASS -4)</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <label class="small text-muted">Fármacos Totais</label>
+                                                    <div>Propofol 180mg (2.3mg/kg)</div>
+                                                    <div>Buscopan 20mg</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <strong>Avaliação Final</strong>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Qualidade da Sedação</label>
+                                            <select class="form-control">
+                                                <option selected>Excelente</option>
+                                                <option>Boa</option>
+                                                <option>Razoável</option>
+                                                <option>Insuficiente</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Intercorrências</label>
+                                            <select class="form-control">
+                                                <option selected>Nenhuma</option>
+                                                <option>Minor (sem intervenção)</option>
+                                                <option>Moderada (com intervenção)</option>
+                                                <option>Major</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Notas Finais</label>
+                                            <textarea class="form-control" rows="2">Sedação sem intercorrências. Boa tolerância ao procedimento.</textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-success mt-4">
+                            <i data-feather="check-circle" class="mr-2"></i>
+                            <strong>Paciente transferido para Recobro às 08:42</strong> - Responsabilidade transferida para equipa de enfermagem
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Actions -->
+                <div class="border-top mt-4 pt-4">
+                    <div class="d-flex justify-content-between">
+                        <button class="btn btn-outline-secondary">
+                            <i data-feather="arrow-left" style="width:16px;height:16px;" class="mr-1"></i>
+                            Voltar
+                        </button>
+                        <div>
+                            <button class="btn btn-primary mr-2">
+                                <i data-feather="save" style="width:16px;height:16px;" class="mr-1"></i>
+                                Gravar
+                            </button>
+                            <button class="btn btn-success">
+                                <i data-feather="check-circle" style="width:16px;height:16px;" class="mr-1"></i>
+                                Validar & Fechar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            feather.replace();
+            
+            // Tab mapping from URL parameter to tab ID
+            const tabMapping = {
+                'consulta': 'tab-consulta',
+                'pre-assessment': 'tab-pre-assessment',
+                'signin': 'tab-signin',
+                'intra': 'tab-intra',
+                'post': 'tab-post'
+            };
+            
+            // Read URL parameter and activate corresponding tab
+            const urlParams = new URLSearchParams(window.location.search);
+            const tabParam = urlParams.get('tab');
+            
+            if (tabParam && tabMapping[tabParam]) {
+                const tabId = tabMapping[tabParam];
+                
+                // Remove active class from all tabs and panes
+                document.querySelectorAll('.workflow-tabs .nav-link').forEach(function(tab) {
+                    tab.classList.remove('active');
+                });
+                document.querySelectorAll('.tab-pane').forEach(function(pane) {
+                    pane.classList.remove('show', 'active');
+                });
+                
+                // Activate the requested tab
+                const tabLink = document.querySelector('[href="#' + tabId + '"]');
+                const tabPane = document.getElementById(tabId);
+                
+                if (tabLink && tabPane) {
+                    tabLink.classList.add('active');
+                    tabPane.classList.add('show', 'active');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

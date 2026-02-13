@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="pt" class="light-layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Episódio - Consultas Associadas | FR-022, FR-023, FR-024</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #7367f0;
+            --secondary: #82868b;
+            --success: #28c76f;
+            --info: #00cfe8;
+            --warning: #ff9f43;
+            --danger: #ea5455;
+            --light: #f6f6f6;
+            --dark: #4b4b4b;
+            --body-color: #6e6b7b;
+            --heading-color: #5e5873;
+            --muted-color: #b9b9c3;
+            --body-bg: #f8f8f8;
+            --card-bg: #ffffff;
+            --border-color: #ebe9f1;
+            --input-border: #d8d6de;
+        }
+        
+        * { font-family: 'Montserrat', Helvetica, Arial, serif; }
+        body { background-color: var(--body-bg); color: var(--body-color); }
+        
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(34, 41, 47, 0.125);
+            border-radius: 0.428rem;
+            box-shadow: 0 4px 24px 0 rgba(34, 41, 47, 0.1);
+        }
+        .card-body { padding: 1.5rem; }
+        .card-header {
+            padding: 1rem 1.5rem;
+            background-color: transparent;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .btn {
+            padding: 0.786rem 1.5rem;
+            font-size: 1rem;
+            line-height: 1;
+            border-radius: 0.358rem;
+            font-weight: 500;
+        }
+        .btn-sm { padding: 0.486rem 1rem; font-size: 0.9rem; }
+        .btn-primary { background-color: var(--primary); border-color: var(--primary); }
+        .btn-outline-primary { color: var(--primary); border-color: var(--primary); }
+        .btn-outline-danger { color: var(--danger); border-color: var(--danger); }
+        
+        .form-control {
+            border: 1px solid var(--input-border);
+            border-radius: 0.357rem;
+            padding: 0.438rem 1rem;
+            color: var(--body-color);
+        }
+        
+        .badge { padding: 0.3rem 0.5rem; font-size: 85%; font-weight: 600; border-radius: 0.358rem; }
+        .badge-pill { border-radius: 10rem; }
+        .badge-light-success { background: rgba(40, 199, 111, 0.12); color: var(--success); }
+        .badge-light-warning { background: rgba(255, 159, 67, 0.12); color: var(--warning); }
+        .badge-light-info { background: rgba(0, 207, 232, 0.12); color: var(--info); }
+        .badge-light-primary { background: rgba(115, 103, 240, 0.12); color: var(--primary); }
+        
+        .page-header {
+            background: linear-gradient(118deg, var(--primary), rgba(115, 103, 240, 0.7));
+            color: white;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .page-header h4 { font-weight: 600; margin-bottom: 0; }
+        .breadcrumb { background: transparent; padding: 0; margin: 0; font-size: 0.857rem; }
+        .breadcrumb-item, .breadcrumb-item a { color: rgba(255,255,255,0.8); }
+        .breadcrumb-item.active { color: white; }
+        
+        /* Episode Summary Card */
+        .episode-summary {
+            background: linear-gradient(118deg, var(--primary), rgba(115, 103, 240, 0.7));
+            color: white;
+            border-radius: 0.428rem;
+            padding: 1.5rem;
+        }
+        .episode-summary h3 { font-weight: 700; margin-bottom: 0.5rem; }
+        .episode-summary .meta { opacity: 0.9; font-size: 0.9rem; }
+        
+        /* Patient Banner */
+        .patient-banner {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.428rem;
+            padding: 1rem 1.5rem;
+        }
+        .patient-avatar {
+            width: 48px;
+            height: 48px;
+            background: rgba(115, 103, 240, 0.12);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-color);
+        }
+        .timeline-item {
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+        .timeline-item:last-child { padding-bottom: 0; }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+        }
+        .timeline-item.active::before {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        .timeline-item.completed::before {
+            background: var(--success);
+            border-color: var(--success);
+        }
+        
+        /* Association Card */
+        .association-card {
+            border: 1px solid var(--border-color);
+            border-radius: 0.428rem;
+            margin-bottom: 1rem;
+            transition: all 0.15s;
+        }
+        .association-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(115, 103, 240, 0.15);
+        }
+        .association-card-header {
+            padding: 1rem 1.25rem;
+            background: var(--light);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .association-card-body {
+            padding: 1rem 1.25rem;
+        }
+        
+        /* Nav Tabs */
+        .nav-tabs .nav-link {
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 0.75rem 1.25rem;
+            font-weight: 500;
+            color: var(--body-color);
+        }
+        .nav-tabs .nav-link.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: transparent;
+        }
+        .nav-tabs .nav-link:hover {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Toggle Buttons (Sim/Não) */
+        .toggle-group { display: flex; gap: 0.5rem; }
+        .toggle-btn {
+            padding: 0.3rem 0.75rem;
+            border: 1px solid var(--input-border);
+            border-radius: 0.357rem;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.15s;
+            user-select: none;
+        }
+        .toggle-btn:hover { opacity: 0.8; }
+        .toggle-btn.active-yes {
+            background: rgba(40, 199, 111, 0.12);
+            color: var(--success);
+            border-color: var(--success);
+        }
+        .toggle-btn.active-no {
+            background: rgba(234, 84, 85, 0.12);
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        /* Follow-up Field Row */
+        .followup-field {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .followup-field:last-child { border-bottom: none; }
+        .followup-field .field-label {
+            font-weight: 500;
+            color: var(--heading-color);
+            font-size: 0.9rem;
+        }
+
+        /* Satisfaction Stars */
+        .satisfaction-stars {
+            display: flex;
+            gap: 0.25rem;
+        }
+        .satisfaction-stars .star {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--muted-color);
+            transition: color 0.15s;
+        }
+        .satisfaction-stars .star.filled {
+            color: var(--warning);
+        }
+
+        /* Histology Table */
+        .histology-table .form-control-sm {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.8rem;
+        }
+        .histology-badge-adenoma {
+            background: rgba(255, 159, 67, 0.12);
+            color: var(--warning);
+        }
+        .histology-badge-malignant {
+            background: rgba(234, 84, 85, 0.12);
+            color: var(--danger);
+        }
+        .histology-badge-normal {
+            background: rgba(40, 199, 111, 0.12);
+            color: var(--success);
+        }
+        .histology-badge-pending {
+            background: rgba(130, 134, 139, 0.12);
+            color: var(--secondary);
+        }
+
+        /* Section Card */
+        .section-card {
+            border: 1px solid var(--border-color);
+            border-radius: 0.428rem;
+            margin-bottom: 1rem;
+        }
+        .section-card-header {
+            padding: 0.75rem 1rem;
+            background: var(--light);
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 600;
+            color: var(--heading-color);
+            font-size: 0.9rem;
+        }
+        .section-card-body {
+            padding: 0.75rem 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Header -->
+    <div class="page-header">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html"><i data-feather="home" style="width:14px;height:14px;"></i></a></li>
+                <li class="breadcrumb-item"><a href="episode-list.html">Episódios</a></li>
+                <li class="breadcrumb-item active">EP-2025-001234</li>
+            </ol>
+        </nav>
+        <div class="d-flex justify-content-between align-items-center">
+            <h4><i data-feather="link" class="mr-2"></i>Episódio - Associações</h4>
+            <span class="badge" style="background: rgba(255,255,255,0.2);">FR-022 | FR-023 | FR-024</span>
+        </div>
+    </div>
+
+    <div class="container-fluid px-4">
+        <div class="row">
+            <!-- Left Column - Episode Info -->
+            <div class="col-lg-4 mb-4">
+                <!-- Episode Summary -->
+                <div class="episode-summary mb-4">
+                    <h3>EP-2025-001234</h3>
+                    <div class="meta">
+                        <div class="mb-1"><i data-feather="calendar" style="width:14px;height:14px;" class="mr-1"></i> Criado: 10/12/2025</div>
+                        <div class="mb-1"><i data-feather="clock" style="width:14px;height:14px;" class="mr-1"></i> Exame: 15/12/2025 08:16</div>
+                        <div><span class="badge badge-light badge-pill">Em Procedimento</span></div>
+                    </div>
+                </div>
+
+                <!-- Patient Info -->
+                <div class="patient-banner mb-4">
+                    <div class="d-flex align-items-center">
+                        <div class="patient-avatar mr-3">AF</div>
+                        <div>
+                            <h6 class="mb-1" style="color: var(--heading-color); font-weight: 600;">ALBERTO FERREIRA DA SILVA</h6>
+                            <div class="text-muted small">
+                                <span class="mr-2">#613682</span>
+                                <span class="mr-2">76 anos</span>
+                                <span>Masculino</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Episode Status Timeline -->
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0" style="color: var(--heading-color);">
+                            <i data-feather="git-branch" class="mr-2" style="color: var(--primary);"></i>
+                            Workflow do Episódio
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="timeline">
+                            <div class="timeline-item completed">
+                                <strong>Agendado</strong>
+                                <div class="text-muted small">10/12/2025 14:30</div>
+                            </div>
+                            <div class="timeline-item completed">
+                                <strong>Consulta Pré-Exame</strong>
+                                <div class="text-muted small">12/12/2025 10:15</div>
+                            </div>
+                            <div class="timeline-item completed">
+                                <strong>Validado</strong>
+                                <div class="text-muted small">12/12/2025 10:45</div>
+                            </div>
+                            <div class="timeline-item completed">
+                                <strong>Sign-In</strong>
+                                <div class="text-muted small">15/12/2025 08:00</div>
+                            </div>
+                            <div class="timeline-item active">
+                                <strong>Em Procedimento</strong>
+                                <div class="text-muted small">15/12/2025 08:16</div>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>Sign-Out</strong>
+                                <div class="text-muted small">Pendente</div>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>Recobro</strong>
+                                <div class="text-muted small">Pendente</div>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>Alta</strong>
+                                <div class="text-muted small">Pendente</div>
+                            </div>
+                            <div class="timeline-item" style="margin-left: 15px; border-left: 2px dashed var(--info);">
+                                <strong style="color: var(--info);">Follow-up</strong>
+                                <div class="text-muted small">Pendente (24-72h pós-alta)</div>
+                            </div>
+                            <div class="timeline-item" style="margin-left: 15px; border-left: 2px dashed var(--warning);">
+                                <strong style="color: var(--warning);">Resultados Histológicos</strong>
+                                <div class="text-muted small">Pendente (se aplicável)</div>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>Fechado</strong>
+                                <div class="text-muted small">Após follow-up + histologia</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Associations -->
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header">
+                        <ul class="nav nav-tabs card-header-tabs">
+                            <li class="nav-item">
+                                <a class="nav-link active" data-toggle="tab" href="#appointments">
+                                    <i data-feather="calendar" style="width:16px;height:16px;" class="mr-1"></i>
+                                    Consultas (2)
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#exam-appointments">
+                                    <i data-feather="clipboard" style="width:16px;height:16px;" class="mr-1"></i>
+                                    Marcações Exames (2)
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#exams">
+                                    <i data-feather="activity" style="width:16px;height:16px;" class="mr-1"></i>
+                                    Exames (2)
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#documents">
+                                    <i data-feather="file-text" style="width:16px;height:16px;" class="mr-1"></i>
+                                    Documentos (3)
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#followup">
+                                    <i data-feather="phone-call" style="width:16px;height:16px;" class="mr-1"></i>
+                                    Follow-up
+                                    <span class="badge badge-light-warning badge-pill ml-1" style="font-size:0.7rem;">Pendente</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#histology">
+                                    <i data-feather="edit-3" style="width:16px;height:16px;" class="mr-1"></i>
+                                    Histologia (3)
+                                    <span class="badge badge-light-warning badge-pill ml-1" style="font-size:0.7rem;">Aguarda</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-body">
+                        <div class="tab-content">
+                            <!-- Appointments Tab -->
+                            <div class="tab-pane fade show active" id="appointments">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="mb-0" style="color: var(--heading-color);">Consultas Associadas</h6>
+                                    <button class="btn btn-sm btn-primary">
+                                        <i data-feather="plus" style="width:14px;height:14px;" class="mr-1"></i>
+                                        Associar Consulta
+                                    </button>
+                                </div>
+
+                                <!-- Appointment 1 - Pre-Exam Consultation -->
+                                <div class="association-card" onclick="location.href='consultation-edit.html'" style="cursor: pointer;" title="Clique para abrir a consulta">
+                                    <div class="association-card-header">
+                                        <div>
+                                            <strong>Consulta de Preparação</strong>
+                                            <span class="badge badge-light-success badge-pill ml-2">Validada</span>
+                                        </div>
+                                        <div onclick="event.stopPropagation();">
+                                            <button class="btn btn-sm btn-outline-primary mr-1" onclick="location.href='consultation-edit.html'" title="Ver consulta"><i data-feather="eye" style="width:14px;height:14px;"></i></button>
+                                            <button class="btn btn-sm btn-outline-danger" title="Desassociar"><i data-feather="trash-2" style="width:14px;height:14px;"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="association-card-body">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="text-muted small">ID Consulta</div>
+                                                <div class="font-weight-bold">APT-2025-045678</div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="text-muted small">Data/Hora</div>
+                                                <div>12/12/2025 10:15</div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="text-muted small">Enfermeiro</div>
+                                                <div>Ana Santos</div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-2 pt-2 border-top">
+                                            <div class="text-muted small">Notas</div>
+                                            <div>Preparação intestinal completa. Paciente informado sobre procedimento.</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Appointment 2 - Main Exam -->
+                                <div class="association-card">
+                                    <div class="association-card-header">
+                                        <div>
+                                            <strong>Consulta de Exame</strong>
+                                            <span class="badge badge-light-info badge-pill ml-2">Em Curso</span>
+                                        </div>
+                                        <div>
+                                            <button class="btn btn-sm btn-outline-primary mr-1"><i data-feather="eye" style="width:14px;height:14px;"></i></button>
+                                            <button class="btn btn-sm btn-outline-danger"><i data-feather="trash-2" style="width:14px;height:14px;"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="association-card-body">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="text-muted small">ID Consulta</div>
+                                                <div class="font-weight-bold">APT-2025-045912</div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="text-muted small">Data/Hora</div>
+                                                <div>15/12/2025 08:16</div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="text-muted small">Médico</div>
+                                                <div>Dr. Manuel Pinto Leite</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Exam Appointments Tab -->
+                            <div class="tab-pane fade" id="exam-appointments">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="mb-0" style="color: var(--heading-color);">Marcações de Exames do Episódio</h6>
+                                    <button class="btn btn-sm btn-primary">
+                                        <i data-feather="plus" style="width:14px;height:14px;" class="mr-1"></i>
+                                        Adicionar Marcação
+                                    </button>
+                                </div>
+
+                                <div class="alert alert-info mb-3">
+                                    <i data-feather="info" style="width:16px;height:16px;" class="mr-2"></i>
+                                    Este episódio tem <strong>2 exames</strong> marcados para o mesmo dia. Ambos serão realizados na mesma sessão.
+                                </div>
+
+                                <!-- Exam Appointment 1 - EDA -->
+                                <div class="association-card">
+                                    <div class="association-card-header">
+                                        <div>
+                                            <strong>EDA - Endoscopia Digestiva Alta</strong>
+                                            <span class="badge badge-light-success badge-pill ml-2">Confirmado</span>
+                                            <span class="badge badge-light-primary badge-pill ml-1">1º Exame</span>
+                                        </div>
+                                        <div>
+                                            <button class="btn btn-sm btn-outline-primary mr-1" title="Ver detalhes"><i data-feather="eye" style="width:14px;height:14px;"></i></button>
+                                            <button class="btn btn-sm btn-outline-danger" title="Remover"><i data-feather="trash-2" style="width:14px;height:14px;"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="association-card-body">
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">ID Marcação</div>
+                                                <div class="font-weight-bold">MRC-2025-078451</div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">Data/Hora</div>
+                                                <div><strong>15/12/2025</strong> 08:00</div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">Duração Prevista</div>
+                                                <div>15 min</div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">Sala</div>
+                                                <div>Sala 2</div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-2 pt-2 border-top">
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <div class="text-muted small">Médico Executante</div>
+                                                    <div>Dr. Manuel Pinto Leite</div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="text-muted small">Sedação</div>
+                                                    <div><span class="badge badge-light-info">Propofol</span></div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="text-muted small">Ordem</div>
+                                                    <div><span class="badge badge-light-primary">Realizar Primeiro</span></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Exam Appointment 2 - Colonoscopia -->
+                                <div class="association-card">
+                                    <div class="association-card-header">
+                                        <div>
+                                            <strong>Colonoscopia Total</strong>
+                                            <span class="badge badge-light-success badge-pill ml-2">Confirmado</span>
+                                            <span class="badge badge-light-warning badge-pill ml-1">2º Exame</span>
+                                        </div>
+                                        <div>
+                                            <button class="btn btn-sm btn-outline-primary mr-1" title="Ver detalhes"><i data-feather="eye" style="width:14px;height:14px;"></i></button>
+                                            <button class="btn btn-sm btn-outline-danger" title="Remover"><i data-feather="trash-2" style="width:14px;height:14px;"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="association-card-body">
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">ID Marcação</div>
+                                                <div class="font-weight-bold">MRC-2025-078452</div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">Data/Hora</div>
+                                                <div><strong>15/12/2025</strong> 08:16</div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">Duração Prevista</div>
+                                                <div>30 min</div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">Sala</div>
+                                                <div>Sala 2</div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-2 pt-2 border-top">
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <div class="text-muted small">Médico Executante</div>
+                                                    <div>Dr. Manuel Pinto Leite</div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="text-muted small">Sedação</div>
+                                                    <div><span class="badge badge-light-info">Propofol</span></div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="text-muted small">Ordem</div>
+                                                    <div><span class="badge badge-light-warning">Realizar Após EDA</span></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Summary Card -->
+                                <div class="card mt-3" style="background: var(--light);">
+                                    <div class="card-body py-3">
+                                        <div class="row text-center">
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">Total Exames</div>
+                                                <div class="font-weight-bold" style="font-size: 1.25rem; color: var(--primary);">2</div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">Duração Total Estimada</div>
+                                                <div class="font-weight-bold" style="font-size: 1.25rem; color: var(--info);">45 min</div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">Hora Início</div>
+                                                <div class="font-weight-bold" style="font-size: 1.25rem; color: var(--success);">08:00</div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">Hora Fim Prevista</div>
+                                                <div class="font-weight-bold" style="font-size: 1.25rem; color: var(--warning);">08:45</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Exams Tab -->
+                            <div class="tab-pane fade" id="exams">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="mb-0" style="color: var(--heading-color);">Exames Realizados</h6>
+                                    <button class="btn btn-sm btn-primary">
+                                        <i data-feather="plus" style="width:14px;height:14px;" class="mr-1"></i>
+                                        Associar Exame
+                                    </button>
+                                </div>
+
+                                <!-- Exam 1 - EDA -->
+                                <div class="association-card">
+                                    <div class="association-card-header">
+                                        <div>
+                                            <strong>EDA - Endoscopia Digestiva Alta</strong>
+                                            <span class="badge badge-light-success badge-pill ml-2">Concluído</span>
+                                        </div>
+                                        <div>
+                                            <button class="btn btn-sm btn-outline-primary mr-1"><i data-feather="eye" style="width:14px;height:14px;"></i></button>
+                                            <button class="btn btn-sm btn-outline-danger"><i data-feather="x-circle" style="width:14px;height:14px;"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="association-card-body">
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">ID Exame</div>
+                                                <div class="font-weight-bold">EXM-2025-012344</div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">Tipo</div>
+                                                <div>EDA</div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">Médico</div>
+                                                <div>Dr. Manuel Pinto Leite</div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">Sala</div>
+                                                <div>Sala 2</div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-2 pt-2 border-top">
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <div class="text-muted small">Início</div>
+                                                    <div>08:00</div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="text-muted small">Fim</div>
+                                                    <div>08:12</div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="text-muted small">Sedação</div>
+                                                    <div>Propofol</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Exam 2 - Colonoscopia -->
+                                <div class="association-card">
+                                    <div class="association-card-header">
+                                        <div>
+                                            <strong>Colonoscopia Total</strong>
+                                            <span class="badge badge-light-info badge-pill ml-2">Em Procedimento</span>
+                                        </div>
+                                        <div>
+                                            <button class="btn btn-sm btn-outline-primary mr-1"><i data-feather="eye" style="width:14px;height:14px;"></i></button>
+                                            <button class="btn btn-sm btn-outline-danger"><i data-feather="x-circle" style="width:14px;height:14px;"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="association-card-body">
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">ID Exame</div>
+                                                <div class="font-weight-bold">EXM-2025-012345</div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">Tipo</div>
+                                                <div>Colonoscopia</div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">Médico</div>
+                                                <div>Dr. Manuel Pinto Leite</div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">Sala</div>
+                                                <div>Sala 2</div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-2 pt-2 border-top">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="text-muted small">Início</div>
+                                                    <div>08:16</div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="text-muted small">Sedação</div>
+                                                    <div>Propofol + Midazolam</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Documents Tab -->
+                            <div class="tab-pane fade" id="documents">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="mb-0" style="color: var(--heading-color);">Documentos do Episódio</h6>
+                                    <button class="btn btn-sm btn-primary">
+                                        <i data-feather="upload" style="width:14px;height:14px;" class="mr-1"></i>
+                                        Upload Documento
+                                    </button>
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Documento</th>
+                                                <th>Tipo</th>
+                                                <th>Data Upload</th>
+                                                <th>Tamanho</th>
+                                                <th>Ações</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                    <i data-feather="file-text" style="width:16px;height:16px;color:var(--primary);" class="mr-2"></i>
+                                                    Consentimento Informado.pdf
+                                                </td>
+                                                <td><span class="badge badge-light-primary">Consentimento</span></td>
+                                                <td>12/12/2025</td>
+                                                <td>245 KB</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-flat-primary"><i data-feather="download" style="width:14px;height:14px;"></i></button>
+                                                    <button class="btn btn-sm btn-flat-primary"><i data-feather="eye" style="width:14px;height:14px;"></i></button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <i data-feather="file-text" style="width:16px;height:16px;color:var(--warning);" class="mr-2"></i>
+                                                    Análises Pré-Operatórias.pdf
+                                                </td>
+                                                <td><span class="badge badge-light-warning">Análises</span></td>
+                                                <td>11/12/2025</td>
+                                                <td>1.2 MB</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-flat-primary"><i data-feather="download" style="width:14px;height:14px;"></i></button>
+                                                    <button class="btn btn-sm btn-flat-primary"><i data-feather="eye" style="width:14px;height:14px;"></i></button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <i data-feather="file-text" style="width:16px;height:16px;color:var(--info);" class="mr-2"></i>
+                                                    ECG_paciente.pdf
+                                                </td>
+                                                <td><span class="badge badge-light-info">ECG</span></td>
+                                                <td>10/12/2025</td>
+                                                <td>856 KB</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-flat-primary"><i data-feather="download" style="width:14px;height:14px;"></i></button>
+                                                    <button class="btn btn-sm btn-flat-primary"><i data-feather="eye" style="width:14px;height:14px;"></i></button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Follow-up Tab (FR-023) -->
+                            <div class="tab-pane fade" id="followup">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="mb-0" style="color: var(--heading-color);">
+                                        <i data-feather="phone-call" style="width:18px;height:18px;color:var(--info);" class="mr-2"></i>
+                                        Follow-up Pós-Alta
+                                    </h6>
+                                    <span class="badge badge-light-warning badge-pill">Pendente</span>
+                                </div>
+
+                                <!-- Contact Info -->
+                                <div class="row mb-3">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="small font-weight-bold">Data Contacto</label>
+                                            <input type="date" class="form-control" value="2025-12-17">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="form-group">
+                                            <label class="small font-weight-bold">Hora</label>
+                                            <input type="time" class="form-control" value="10:30">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label class="small font-weight-bold">Contactado por</label>
+                                            <input type="text" class="form-control" value="Ana Santos" readonly style="background: var(--light);">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="small font-weight-bold">Estado</label>
+                                            <select class="form-control">
+                                                <option>Pendente</option>
+                                                <option selected>Contactado</option>
+                                                <option>Não Contactável</option>
+                                                <option>Completo</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Complicações Gerais -->
+                                <div class="section-card">
+                                    <div class="section-card-header">
+                                        <i data-feather="alert-circle" style="width:16px;height:16px;color:var(--danger);" class="mr-2"></i>
+                                        Complicações Gerais
+                                    </div>
+                                    <div class="section-card-body">
+                                        <div class="followup-field">
+                                            <span class="field-label">Complicações após exame</span>
+                                            <div class="toggle-group">
+                                                <span class="toggle-btn active-yes">Sim</span>
+                                                <span class="toggle-btn">Não</span>
+                                            </div>
+                                        </div>
+                                        <div class="followup-field">
+                                            <span class="field-label">Recorreu a médico/clínica assistente</span>
+                                            <div class="toggle-group">
+                                                <span class="toggle-btn">Sim</span>
+                                                <span class="toggle-btn active-no">Não</span>
+                                            </div>
+                                        </div>
+                                        <div class="followup-field">
+                                            <span class="field-label">Recorreu ao serviço de urgências</span>
+                                            <div class="toggle-group">
+                                                <span class="toggle-btn">Sim</span>
+                                                <span class="toggle-btn active-no">Não</span>
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Sintomas Reportados -->
+                                <div class="section-card">
+                                    <div class="section-card-header">
+                                        <i data-feather="thermometer" style="width:16px;height:16px;color:var(--warning);" class="mr-2"></i>
+                                        Sintomas Reportados
+                                    </div>
+                                    <div class="section-card-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="followup-field">
+                                                    <span class="field-label">Dor abdominal</span>
+                                                    <div class="toggle-group">
+                                                        <span class="toggle-btn">Sim</span>
+                                                        <span class="toggle-btn active-no">Não</span>
+                                                    </div>
+                                                </div>
+                                                <div class="followup-field">
+                                                    <span class="field-label">Febre</span>
+                                                    <div class="toggle-group">
+                                                        <span class="toggle-btn">Sim</span>
+                                                        <span class="toggle-btn active-no">Não</span>
+                                                    </div>
+                                                </div>
+                                                <div class="followup-field">
+                                                    <span class="field-label">Perfuração</span>
+                                                    <div class="toggle-group">
+                                                        <span class="toggle-btn">Sim</span>
+                                                        <span class="toggle-btn active-no">Não</span>
+                                                    </div>
+                                                </div>
+                                                <div class="followup-field">
+                                                    <span class="field-label">Hemorragia Alta</span>
+                                                    <div class="toggle-group">
+                                                        <span class="toggle-btn">Sim</span>
+                                                        <span class="toggle-btn active-no">Não</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="followup-field">
+                                                    <span class="field-label">Dor torácica</span>
+                                                    <div class="toggle-group">
+                                                        <span class="toggle-btn">Sim</span>
+                                                        <span class="toggle-btn active-no">Não</span>
+                                                    </div>
+                                                </div>
+                                                <div class="followup-field">
+                                                    <span class="field-label">Vómitos</span>
+                                                    <div class="toggle-group">
+                                                        <span class="toggle-btn">Sim</span>
+                                                        <span class="toggle-btn active-no">Não</span>
+                                                    </div>
+                                                </div>
+                                                <div class="followup-field">
+                                                    <span class="field-label">Odinofagia/Disfagia</span>
+                                                    <div class="toggle-group">
+                                                        <span class="toggle-btn">Sim</span>
+                                                        <span class="toggle-btn active-no">Não</span>
+                                                    </div>
+                                                </div>
+                                                <div class="followup-field">
+                                                    <span class="field-label">Hemorragia Baixa</span>
+                                                    <div class="toggle-group">
+                                                        <span class="toggle-btn">Sim</span>
+                                                        <span class="toggle-btn active-no">Não</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Informação Adicional -->
+                                <div class="section-card">
+                                    <div class="section-card-header">
+                                        <i data-feather="info" style="width:16px;height:16px;color:var(--info);" class="mr-2"></i>
+                                        Informação Adicional
+                                    </div>
+                                    <div class="section-card-body">
+                                        <div class="followup-field">
+                                            <span class="field-label">Necessidade de internamento</span>
+                                            <div class="toggle-group">
+                                                <span class="toggle-btn">Sim</span>                                               
+                                                <span class="toggle-btn active-no">Não</span>
+                                            </div>
+                                        </div>
+                                        <div class="followup-field">
+                                            <span class="field-label">Necessidade de transfusão</span>
+                                            <div class="toggle-group">
+                                                <span class="toggle-btn">Sim</span>
+                                                <span class="toggle-btn active-no">Não</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Satisfação -->
+                                <div class="section-card">
+                                    <div class="section-card-header">
+                                        <i data-feather="star" style="width:16px;height:16px;color:var(--warning);" class="mr-2"></i>
+                                        Satisfação com o Serviço Prestado
+                                    </div>
+                                    <div class="section-card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="satisfaction-stars mr-3">
+                                                <span class="star filled" title="1">&#9733;</span>
+                                                <span class="star filled" title="2">&#9733;</span>
+                                                <span class="star filled" title="3">&#9733;</span>
+                                                <span class="star filled" title="4">&#9733;</span>
+                                                <span class="star" title="5">&#9733;</span>
+                                            </div>
+                                            <span class="text-muted">4 / 5</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Observações -->
+                                <div class="form-group mt-3">
+                                    <label class="small font-weight-bold">Observações</label>
+                                    <textarea class="form-control" rows="3" placeholder="Notas adicionais do follow-up...">Paciente refere recuperação normal. Sem queixas significativas. Retomou alimentação normal.</textarea>
+                                </div>
+
+                                <!-- Footer Actions -->
+                                <div class="d-flex justify-content-end mt-3 pt-3 border-top">
+                                    <button class="btn btn-sm btn-outline-primary mr-2">
+                                        <i data-feather="save" style="width:14px;height:14px;" class="mr-1"></i>
+                                        Guardar
+                                    </button>
+                                    <button class="btn btn-sm btn-primary">
+                                        <i data-feather="check-circle" style="width:14px;height:14px;" class="mr-1"></i>
+                                        Marcar como Completo
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Histologic Results Tab (FR-024) -->
+                            <div class="tab-pane fade" id="histology">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="mb-0" style="color: var(--heading-color);">
+                                        <i data-feather="clipboard" style="width:18px;height:18px;color:var(--primary);" class="mr-2"></i>
+                                        Resultados Histológicos
+                                    </h6>
+                                    <span class="badge badge-light-warning badge-pill">Aguarda Resultados</span>
+                                </div>
+
+                                <div class="alert alert-info mb-3">
+                                    <i data-feather="info" style="width:16px;height:16px;" class="mr-2"></i>
+                                    Resultados histológicos das biópsias realizadas nos exames deste episódio. Apenas amostras com <strong>Histologia = Sim</strong> são apresentadas.
+                                </div>
+
+                                <!-- Histology Table -->
+                                <div class="table-responsive">
+                                    <table class="table table-hover histology-table">
+                                        <thead>
+                                            <tr>
+                                                <th style="width:12%;">Tipo Amostra</th>
+                                                <th style="width:14%;">Localização</th>
+                                                <th style="width:8%;">Nº Amostra</th>
+                                                <th style="width:12%;">Exame</th>
+                                                <th style="width:18%;">Resultado</th>
+                                                <th style="width:18%;">Classificação</th>
+                                                <th style="width:10%;">Displasia</th>
+                                                <th style="width:8%;">Adenomas</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Specimen 1 - With result -->
+                                            <tr>
+                                                <td><span class="font-weight-bold">Pólipo</span></td>
+                                                <td>Colon transverso</td>
+                                                <td class="text-center">1</td>
+                                                <td>
+                                                    <span class="text-muted small">EXM-012345</span><br>
+                                                    <span class="small">Colonoscopia</span>
+                                                </td>
+                                                <td>
+                                                    <input type="text" class="form-control form-control-sm" value="Adenoma T DBG">
+                                                </td>
+                                                <td>
+                                                    <select class="form-control form-control-sm">
+                                                        <option value="">Selecionar...</option>
+                                                        <option value="1">Normal</option>
+                                                        <option value="2">Hiperplásico</option>
+                                                        <option value="3" selected>Adenoma Tubular</option>
+                                                        <option value="4">Adenoma Viloso</option>
+                                                        <option value="5">Adenoma Túbulo-Viloso</option>
+                                                        <option value="6">Displasia Baixo Grau (DBG)</option>
+                                                        <option value="7">Displasia Alto Grau (DAG)</option>
+                                                        <option value="8">Carcinoma</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class="form-control form-control-sm">
+                                                        <option value="">—</option>
+                                                        <option value="DBG" selected>DBG</option>
+                                                        <option value="DAG">DAG</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <input type="number" class="form-control form-control-sm text-center" value="1" min="0">
+                                                </td>
+                                            </tr>
+                                            <!-- Specimen 2 - With result -->
+                                            <tr>
+                                                <td><span class="font-weight-bold">Pólipo</span></td>
+                                                <td>Recto</td>
+                                                <td class="text-center">2</td>
+                                                <td>
+                                                    <span class="text-muted small">EXM-012345</span><br>
+                                                    <span class="small">Colonoscopia</span>
+                                                </td>
+                                                <td>
+                                                    <input type="text" class="form-control form-control-sm" value="Hiperplásico">
+                                                </td>
+                                                <td>
+                                                    <select class="form-control form-control-sm">
+                                                        <option value="">Selecionar...</option>
+                                                        <option value="1">Normal</option>
+                                                        <option value="2" selected>Hiperplásico</option>
+                                                        <option value="3">Adenoma Tubular</option>
+                                                        <option value="4">Adenoma Viloso</option>
+                                                        <option value="5">Adenoma Túbulo-Viloso</option>
+                                                        <option value="6">Displasia Baixo Grau (DBG)</option>
+                                                        <option value="7">Displasia Alto Grau (DAG)</option>
+                                                        <option value="8">Carcinoma</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class="form-control form-control-sm">
+                                                        <option value="" selected>—</option>
+                                                        <option value="DBG">DBG</option>
+                                                        <option value="DAG">DAG</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <input type="number" class="form-control form-control-sm text-center" value="0" min="0">
+                                                </td>
+                                            </tr>
+                                            <!-- Specimen 3 - Pending -->
+                                            <tr style="background: rgba(130, 134, 139, 0.05);">
+                                                <td><span class="font-weight-bold">Biópsia</span></td>
+                                                <td>Antro</td>
+                                                <td class="text-center">3</td>
+                                                <td>
+                                                    <span class="text-muted small">EXM-012344</span><br>
+                                                    <span class="small">EDA</span>
+                                                </td>
+                                                <td>
+                                                    <input type="text" class="form-control form-control-sm" placeholder="Pendente...">
+                                                </td>
+                                                <td>
+                                                    <select class="form-control form-control-sm">
+                                                        <option value="" selected>Selecionar...</option>
+                                                        <option value="1">Normal</option>
+                                                        <option value="2">Hiperplásico</option>
+                                                        <option value="3">Adenoma Tubular</option>
+                                                        <option value="4">Adenoma Viloso</option>
+                                                        <option value="5">Adenoma Túbulo-Viloso</option>
+                                                        <option value="6">Displasia Baixo Grau (DBG)</option>
+                                                        <option value="7">Displasia Alto Grau (DAG)</option>
+                                                        <option value="8">Carcinoma</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class="form-control form-control-sm">
+                                                        <option value="" selected>—</option>
+                                                        <option value="DBG">DBG</option>
+                                                        <option value="DAG">DAG</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <input type="number" class="form-control form-control-sm text-center" placeholder="—" min="0">
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- Summary Statistics Card -->
+                                <div class="card mt-3" style="background: var(--light);">
+                                    <div class="card-body py-3">
+                                        <div class="row text-center">
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">Total Amostras</div>
+                                                <div class="font-weight-bold" style="font-size: 1.25rem; color: var(--primary);">3</div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">Adenomas Detectados</div>
+                                                <div class="font-weight-bold" style="font-size: 1.25rem; color: var(--warning);">1</div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">Resultados Malignos</div>
+                                                <div class="font-weight-bold" style="font-size: 1.25rem; color: var(--success);">0</div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="text-muted small">Taxa Adenoma</div>
+                                                <div class="font-weight-bold" style="font-size: 1.25rem; color: var(--info);">33%</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Auto-computed flags info -->
+                                <div class="alert alert-light mt-3 border" style="font-size: 0.85rem;">
+                                    <i data-feather="cpu" style="width:14px;height:14px;" class="mr-1"></i>
+                                    <strong>Flags automáticos:</strong> 
+                                    <span class="badge histology-badge-adenoma badge-pill ml-1">IsAdenoma</span> calculado da classificação (Adenoma Tubular/Viloso/Túbulo-Viloso). 
+                                    <span class="badge histology-badge-malignant badge-pill ml-1">IsMalignant</span> calculado da classificação (Displasia Alto Grau/Carcinoma).
+                                </div>
+
+                                <!-- Footer Actions -->
+                                <div class="d-flex justify-content-end mt-3 pt-3 border-top">
+                                    <button class="btn btn-sm btn-outline-primary mr-2">
+                                        <i data-feather="save" style="width:14px;height:14px;" class="mr-1"></i>
+                                        Guardar
+                                    </button>
+                                    <button class="btn btn-sm btn-primary" disabled title="Todos os resultados devem estar preenchidos">
+                                        <i data-feather="check-circle" style="width:14px;height:14px;" class="mr-1"></i>
+                                        Marcar Histologia Completa
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- External Reference -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h6 class="mb-0" style="color: var(--heading-color);">
+                            <i data-feather="link-2" class="mr-2" style="color: var(--primary);"></i>
+                            Referência Externa (HIS/ERP)
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="small font-weight-bold">ID Externo</label>
+                                    <input type="text" class="form-control" value="HIS-2025-78945612" placeholder="ID do sistema externo">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="small font-weight-bold">Sistema Origem</label>
+                                    <select class="form-control">
+                                        <option selected>Hospital Central - Sonho</option>
+                                        <option>Clínica Privada - GlinttHS</option>
+                                        <option>Outro</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="small font-weight-bold">&nbsp;</label>
+                                    <button class="btn btn-primary btn-block">
+                                        <i data-feather="save" style="width:16px;height:16px;" class="mr-1"></i>
+                                        Guardar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>feather.replace();</script>
+</body>
+</html>

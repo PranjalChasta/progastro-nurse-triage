@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt" class="light-layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Episódios | FR-001</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #7367f0;
+            --secondary: #82868b;
+            --success: #28c76f;
+            --info: #00cfe8;
+            --warning: #ff9f43;
+            --danger: #ea5455;
+            --light: #f6f6f6;
+            --dark: #4b4b4b;
+            --body-color: #6e6b7b;
+            --heading-color: #5e5873;
+            --muted-color: #b9b9c3;
+            --body-bg: #f8f8f8;
+            --card-bg: #ffffff;
+            --border-color: #ebe9f1;
+            --input-border: #d8d6de;
+        }
+        
+        * { font-family: 'Montserrat', Helvetica, Arial, serif; }
+        body { background-color: var(--body-bg); color: var(--body-color); }
+        
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(34, 41, 47, 0.125);
+            border-radius: 0.428rem;
+            box-shadow: 0 4px 24px 0 rgba(34, 41, 47, 0.1);
+        }
+        .card-body { padding: 1.5rem; }
+        .card-header {
+            padding: 1rem 1.5rem;
+            background-color: transparent;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .btn {
+            padding: 0.786rem 1.5rem;
+            font-size: 1rem;
+            line-height: 1;
+            border-radius: 0.358rem;
+            font-weight: 500;
+        }
+        .btn-sm { padding: 0.486rem 1rem; font-size: 0.9rem; }
+        .btn-primary { background-color: var(--primary); border-color: var(--primary); }
+        .btn-outline-primary { color: var(--primary); border-color: var(--primary); }
+        .btn-flat-primary { color: var(--primary); background: transparent; border: none; }
+        .btn-flat-primary:hover { background: rgba(115, 103, 240, 0.12); }
+        
+        .form-control {
+            border: 1px solid var(--input-border);
+            border-radius: 0.357rem;
+            padding: 0.438rem 1rem;
+            color: var(--body-color);
+        }
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 3px 10px 0 rgba(34, 41, 47, 0.1);
+        }
+        
+        .badge { padding: 0.3rem 0.5rem; font-size: 85%; font-weight: 600; border-radius: 0.358rem; }
+        .badge-pill { border-radius: 10rem; }
+        .badge-light-success { background: rgba(40, 199, 111, 0.12); color: var(--success); }
+        .badge-light-warning { background: rgba(255, 159, 67, 0.12); color: var(--warning); }
+        .badge-light-danger { background: rgba(234, 84, 85, 0.12); color: var(--danger); }
+        .badge-light-info { background: rgba(0, 207, 232, 0.12); color: var(--info); }
+        .badge-light-primary { background: rgba(115, 103, 240, 0.12); color: var(--primary); }
+        .badge-light-secondary { background: rgba(130, 134, 139, 0.12); color: var(--secondary); }
+        
+        .page-header {
+            background: linear-gradient(118deg, var(--primary), rgba(115, 103, 240, 0.7));
+            color: white;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .page-header h4 { font-weight: 600; margin-bottom: 0; }
+        .breadcrumb { background: transparent; padding: 0; margin: 0; font-size: 0.857rem; }
+        .breadcrumb-item, .breadcrumb-item a { color: rgba(255,255,255,0.8); }
+        .breadcrumb-item.active { color: white; }
+        
+        /* Stats Cards */
+        .stats-card {
+            border-radius: 0.428rem;
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+        }
+        .stats-card .icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 0.428rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+        .stats-card.primary { background: rgba(115, 103, 240, 0.12); }
+        .stats-card.primary .icon { background: var(--primary); color: white; }
+        .stats-card.primary .number { color: var(--primary); }
+        .stats-card.success { background: rgba(40, 199, 111, 0.12); }
+        .stats-card.success .icon { background: var(--success); color: white; }
+        .stats-card.success .number { color: var(--success); }
+        .stats-card.warning { background: rgba(255, 159, 67, 0.12); }
+        .stats-card.warning .icon { background: var(--warning); color: white; }
+        .stats-card.warning .number { color: var(--warning); }
+        .stats-card.info { background: rgba(0, 207, 232, 0.12); }
+        .stats-card.info .icon { background: var(--info); color: white; }
+        .stats-card.info .number { color: var(--info); }
+        .stats-card.danger { background: rgba(234, 84, 85, 0.12); }
+        .stats-card.danger .icon { background: var(--danger); color: white; }
+        .stats-card.danger .number { color: var(--danger); }
+        .stats-card .number { font-size: 1.5rem; font-weight: 700; line-height: 1; }
+        .stats-card .label { font-size: 0.857rem; color: var(--muted-color); }
+        
+        /* DataTables Custom */
+        .dataTables_wrapper .dataTables_length select,
+        .dataTables_wrapper .dataTables_filter input {
+            border: 1px solid var(--input-border);
+            border-radius: 0.357rem;
+            padding: 0.438rem 1rem;
+        }
+        table.dataTable tbody tr {
+            cursor: pointer;
+        }
+        table.dataTable tbody tr:hover {
+            background-color: rgba(115, 103, 240, 0.08) !important;
+        }
+        .table td, .table th {
+            vertical-align: middle;
+            border-color: var(--border-color);
+        }
+        
+        /* Patient Cell */
+        .patient-cell {
+            display: flex;
+            align-items: center;
+        }
+        .patient-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.857rem;
+            margin-right: 0.75rem;
+        }
+        .patient-avatar.male { background: rgba(0, 207, 232, 0.12); color: var(--info); }
+        .patient-avatar.female { background: rgba(234, 84, 85, 0.12); color: var(--danger); }
+        .patient-name { font-weight: 600; color: var(--heading-color); }
+        .patient-id { font-size: 0.813rem; color: var(--muted-color); }
+        
+        /* Action Buttons */
+        .action-buttons .btn {
+            padding: 0.4rem 0.6rem;
+            margin-right: 0.25rem;
+        }
+        .action-buttons .btn:last-child { margin-right: 0; }
+    </style>
+</head>
+<body>
+    <!-- Page Header -->
+    <div class="page-header">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html"><i data-feather="home" style="width:14px;height:14px;"></i></a></li>
+                <li class="breadcrumb-item active">Episódios</li>
+            </ol>
+        </nav>
+        <div class="d-flex justify-content-between align-items-center">
+            <h4><i data-feather="layers" class="mr-2"></i>Gestão de Episódios</h4>
+            <button class="btn btn-light">
+                <i data-feather="plus" style="width:16px;height:16px;" class="mr-1"></i>
+                Novo Episódio
+            </button>
+        </div>
+    </div>
+
+    <div class="container-fluid px-4">
+        <!-- Stats Row -->
+        <div class="row mb-4">
+            <div class="col-xl-2 col-md-4 col-6 mb-3">
+                <div class="stats-card primary">
+                    <div class="icon"><i data-feather="layers"></i></div>
+                    <div>
+                        <div class="number">156</div>
+                        <div class="label">Total Hoje</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-2 col-md-4 col-6 mb-3">
+                <div class="stats-card warning">
+                    <div class="icon"><i data-feather="clock"></i></div>
+                    <div>
+                        <div class="number">23</div>
+                        <div class="label">Agendados</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-2 col-md-4 col-6 mb-3">
+                <div class="stats-card info">
+                    <div class="icon"><i data-feather="phone"></i></div>
+                    <div>
+                        <div class="number">18</div>
+                        <div class="label">Em Consulta</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-2 col-md-4 col-6 mb-3">
+                <div class="stats-card primary">
+                    <div class="icon"><i data-feather="activity"></i></div>
+                    <div>
+                        <div class="number">12</div>
+                        <div class="label">Em Procedimento</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-2 col-md-4 col-6 mb-3">
+                <div class="stats-card success">
+                    <div class="icon"><i data-feather="check-circle"></i></div>
+                    <div>
+                        <div class="number">98</div>
+                        <div class="label">Alta</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-2 col-md-4 col-6 mb-3">
+                <div class="stats-card danger">
+                    <div class="icon"><i data-feather="x-circle"></i></div>
+                    <div>
+                        <div class="number">5</div>
+                        <div class="label">Cancelados</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Card -->
+        <div class="card mb-4">
+            <div class="card-body py-3">
+                <div class="row align-items-end">
+                    <div class="col-md-2">
+                        <div class="form-group mb-0">
+                            <label class="small font-weight-bold">Data Início</label>
+                            <input type="date" class="form-control" value="2025-12-15">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group mb-0">
+                            <label class="small font-weight-bold">Data Fim</label>
+                            <input type="date" class="form-control" value="2025-12-15">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group mb-0">
+                            <label class="small font-weight-bold">Estado</label>
+                            <select class="form-control">
+                                <option value="">Todos</option>
+                                <option>Agendado</option>
+                                <option>Em Consulta Pré</option>
+                                <option>Validado</option>
+                                <option>Em Procedimento</option>
+                                <option>Recobro</option>
+                                <option>Alta</option>
+                                <option>Cancelado</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group mb-0">
+                            <label class="small font-weight-bold">Tipo Exame</label>
+                            <select class="form-control">
+                                <option value="">Todos</option>
+                                <option>Colonoscopia</option>
+                                <option>EDA</option>
+                                <option>Ecoendoscopia</option>
+                                <option>CPRE</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group mb-0">
+                            <label class="small font-weight-bold">Pesquisar</label>
+                            <input type="text" class="form-control" placeholder="Nome, Nº Processo, Episódio...">
+                        </div>
+                    </div>
+                    <div class="col-md-1">
+                        <button class="btn btn-primary btn-block">
+                            <i data-feather="search" style="width:16px;height:16px;"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Table Card -->
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0" style="color: var(--heading-color);">Lista de Episódios</h5>
+                <div>
+                    <button class="btn btn-sm btn-outline-primary mr-2">
+                        <i data-feather="download" style="width:14px;height:14px;" class="mr-1"></i>Excel
+                    </button>
+                    <button class="btn btn-sm btn-outline-primary">
+                        <i data-feather="printer" style="width:14px;height:14px;" class="mr-1"></i>PDF
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover" id="episodesTable">
+                        <thead>
+                            <tr>
+                                <th>Episódio</th>
+                                <th>Paciente</th>
+                                <th>Data Exame</th>
+                                <th>Hora</th>
+                                <th>Tipo Exame</th>
+                                <th>Estado</th>
+                                <th>Est. Enf.</th>
+                                <th>Est. Anest.</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="location.href='episode-appointments.html'" title="Clique para ver detalhes do episódio">
+                                <td><strong>EP-2025-001234</strong></td>
+                                <td>
+                                    <div class="patient-cell">
+                                        <div class="patient-avatar male">AF</div>
+                                        <div>
+                                            <div class="patient-name">ALBERTO FERREIRA DA SILVA</div>
+                                            <div class="patient-id">#613682 • 76 anos</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>15/12/2025</td>
+                                <td>08:16</td>
+                                <td>Colonoscopia</td>
+                                <td><span class="badge badge-light-info badge-pill">Em Procedimento</span></td>
+                                <td><span class="badge badge-light-success">V</span></td>
+                                <td><span class="badge badge-light-success">V</span></td>
+                                <td class="action-buttons" onclick="event.stopPropagation();">
+                                    <button class="btn btn-flat-primary btn-sm" title="Ver" onclick="location.href='episode-appointments.html'"><i data-feather="eye" style="width:14px;height:14px;"></i></button>
+                                    <button class="btn btn-flat-primary btn-sm" title="Enfermagem" onclick="location.href='nurse-workflow.html'"><i data-feather="clipboard" style="width:14px;height:14px;"></i></button>
+                                    <button class="btn btn-flat-primary btn-sm" title="Anestesia" onclick="location.href='anesthesia-workflow.html'"><i data-feather="thermometer" style="width:14px;height:14px;"></i></button>
+                                </td>
+                            </tr>
+                            <tr onclick="location.href='episode-appointments.html'" title="Clique para ver detalhes do episódio">
+                                <td><strong>EP-2025-001235</strong></td>
+                                <td>
+                                    <div class="patient-cell">
+                                        <div class="patient-avatar female">MC</div>
+                                        <div>
+                                            <div class="patient-name">MARIA CONCEIÇÃO SANTOS</div>
+                                            <div class="patient-id">#501234 • 62 anos</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>15/12/2025</td>
+                                <td>08:45</td>
+                                <td>EDA</td>
+                                <td><span class="badge badge-light-warning badge-pill">Aguarda Triagem</span></td>
+                                <td><span class="badge badge-light-secondary">P</span></td>
+                                <td><span class="badge badge-light-secondary">P</span></td>
+                                <td class="action-buttons" onclick="event.stopPropagation();">
+                                    <button class="btn btn-flat-primary btn-sm" title="Ver" onclick="location.href='episode-appointments.html'"><i data-feather="eye" style="width:14px;height:14px;"></i></button>
+                                    <button class="btn btn-flat-primary btn-sm" title="Enfermagem" onclick="location.href='nurse-workflow.html'"><i data-feather="clipboard" style="width:14px;height:14px;"></i></button>
+                                    <button class="btn btn-flat-primary btn-sm" title="Anestesia" onclick="location.href='anesthesia-workflow.html'"><i data-feather="thermometer" style="width:14px;height:14px;"></i></button>
+                                </td>
+                            </tr>
+                            <tr onclick="location.href='episode-appointments.html'" title="Clique para ver detalhes do episódio">
+                                <td><strong>EP-2025-001236</strong></td>
+                                <td>
+                                    <div class="patient-cell">
+                                        <div class="patient-avatar male">JM</div>
+                                        <div>
+                                            <div class="patient-name">JOSÉ MANUEL RODRIGUES</div>
+                                            <div class="patient-id">#789456 • 58 anos</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>15/12/2025</td>
+                                <td>09:00</td>
+                                <td>Colonoscopia</td>
+                                <td><span class="badge badge-light-warning badge-pill">Em Consulta Pré</span></td>
+                                <td><span class="badge badge-light-info">C</span></td>
+                                <td><span class="badge badge-light-secondary">P</span></td>
+                                <td class="action-buttons" onclick="event.stopPropagation();">
+                                    <button class="btn btn-flat-primary btn-sm" title="Ver" onclick="location.href='episode-appointments.html'"><i data-feather="eye" style="width:14px;height:14px;"></i></button>
+                                    <button class="btn btn-flat-primary btn-sm" title="Enfermagem" onclick="location.href='nurse-workflow.html'"><i data-feather="clipboard" style="width:14px;height:14px;"></i></button>
+                                    <button class="btn btn-flat-primary btn-sm" title="Anestesia" onclick="location.href='anesthesia-workflow.html'"><i data-feather="thermometer" style="width:14px;height:14px;"></i></button>
+                                </td>
+                            </tr>
+                            <tr onclick="location.href='episode-appointments.html'" title="Clique para ver detalhes do episódio">
+                                <td><strong>EP-2025-001237</strong></td>
+                                <td>
+                                    <div class="patient-cell">
+                                        <div class="patient-avatar female">AS</div>
+                                        <div>
+                                            <div class="patient-name">ANA SOFIA PEREIRA</div>
+                                            <div class="patient-id">#456123 • 45 anos</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>15/12/2025</td>
+                                <td>09:30</td>
+                                <td>Ecoendoscopia</td>
+                                <td><span class="badge badge-light-success badge-pill">Validado</span></td>
+                                <td><span class="badge badge-light-success">V</span></td>
+                                <td><span class="badge badge-light-success">V</span></td>
+                                <td class="action-buttons" onclick="event.stopPropagation();">
+                                    <button class="btn btn-flat-primary btn-sm" title="Ver" onclick="location.href='episode-appointments.html'"><i data-feather="eye" style="width:14px;height:14px;"></i></button>
+                                    <button class="btn btn-flat-primary btn-sm" title="Enfermagem" onclick="location.href='nurse-workflow.html'"><i data-feather="clipboard" style="width:14px;height:14px;"></i></button>
+                                    <button class="btn btn-flat-primary btn-sm" title="Anestesia" onclick="location.href='anesthesia-workflow.html'"><i data-feather="thermometer" style="width:14px;height:14px;"></i></button>
+                                </td>
+                            </tr>
+                            <tr onclick="location.href='episode-appointments.html'" title="Clique para ver detalhes do episódio">
+                                <td><strong>EP-2025-001238</strong></td>
+                                <td>
+                                    <div class="patient-cell">
+                                        <div class="patient-avatar male">FR</div>
+                                        <div>
+                                            <div class="patient-name">FERNANDO RIBEIRO</div>
+                                            <div class="patient-id">#321654 • 70 anos</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>15/12/2025</td>
+                                <td>10:00</td>
+                                <td>Colonoscopia</td>
+                                <td><span class="badge badge-light-warning badge-pill">Recobro</span></td>
+                                <td><span class="badge badge-light-success">V</span></td>
+                                <td><span class="badge badge-light-success">V</span></td>
+                                <td class="action-buttons" onclick="event.stopPropagation();">
+                                    <button class="btn btn-flat-primary btn-sm" title="Ver" onclick="location.href='episode-appointments.html'"><i data-feather="eye" style="width:14px;height:14px;"></i></button>
+                                    <button class="btn btn-flat-primary btn-sm" title="Enfermagem" onclick="location.href='nurse-workflow.html'"><i data-feather="clipboard" style="width:14px;height:14px;"></i></button>
+                                    <button class="btn btn-flat-primary btn-sm" title="Anestesia" onclick="location.href='anesthesia-workflow.html'"><i data-feather="thermometer" style="width:14px;height:14px;"></i></button>
+                                </td>
+                            </tr>
+                            <tr onclick="location.href='episode-appointments.html'" title="Clique para ver detalhes do episódio">
+                                <td><strong>EP-2025-001239</strong></td>
+                                <td>
+                                    <div class="patient-cell">
+                                        <div class="patient-avatar male">PL</div>
+                                        <div>
+                                            <div class="patient-name">PAULO LUÍS CORREIA</div>
+                                            <div class="patient-id">#654987 • 55 anos</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>15/12/2025</td>
+                                <td>07:00</td>
+                                <td>EDA</td>
+                                <td><span class="badge badge-light-success badge-pill">Alta</span></td>
+                                <td><span class="badge badge-light-success">V</span></td>
+                                <td><span class="badge badge-light-success">V</span></td>
+                                <td class="action-buttons" onclick="event.stopPropagation();">
+                                    <button class="btn btn-flat-primary btn-sm" title="Ver" onclick="location.href='episode-appointments.html'"><i data-feather="eye" style="width:14px;height:14px;"></i></button>
+                                    <button class="btn btn-flat-primary btn-sm" title="Enfermagem" onclick="location.href='nurse-workflow.html'"><i data-feather="clipboard" style="width:14px;height:14px;"></i></button>
+                                    <button class="btn btn-flat-primary btn-sm" title="Anestesia" onclick="location.href='anesthesia-workflow.html'"><i data-feather="thermometer" style="width:14px;height:14px;"></i></button>
+                                </td>
+                            </tr>
+                            <tr onclick="location.href='episode-appointments.html'" title="Clique para ver detalhes do episódio">
+                                <td><strong>EP-2025-001240</strong></td>
+                                <td>
+                                    <div class="patient-cell">
+                                        <div class="patient-avatar female">TM</div>
+                                        <div>
+                                            <div class="patient-name">TERESA MARIA ALMEIDA</div>
+                                            <div class="patient-id">#147258 • 68 anos</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>15/12/2025</td>
+                                <td>07:15</td>
+                                <td>Colonoscopia</td>
+                                <td><span class="badge badge-light-danger badge-pill">Cancelado</span></td>
+                                <td><span class="badge badge-light-secondary">-</span></td>
+                                <td><span class="badge badge-light-secondary">-</span></td>
+                                <td class="action-buttons" onclick="event.stopPropagation();">
+                                    <button class="btn btn-flat-primary btn-sm" title="Ver" onclick="location.href='episode-appointments.html'"><i data-feather="eye" style="width:14px;height:14px;"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="card mt-3">
+            <div class="card-body py-2">
+                <div class="d-flex flex-wrap align-items-center">
+                    <span class="mr-4 small"><strong>Legenda Estados:</strong></span>
+                    <span class="badge badge-light-secondary mr-2">P = Pendente</span>
+                    <span class="badge badge-light-info mr-2">C = Em Curso</span>
+                    <span class="badge badge-light-primary mr-2">K = Completo</span>
+                    <span class="badge badge-light-success mr-2">V = Validado</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            feather.replace();
+            $('#episodesTable').DataTable({
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/pt-PT.json'
+                },
+                pageLength: 25,
+                order: [[2, 'asc'], [3, 'asc']]
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt" class="light-layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Clínica | FR-020</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #7367f0;
+            --secondary: #82868b;
+            --success: #28c76f;
+            --info: #00cfe8;
+            --warning: #ff9f43;
+            --danger: #ea5455;
+            --light: #f6f6f6;
+            --dark: #4b4b4b;
+            --body-color: #6e6b7b;
+            --heading-color: #5e5873;
+            --muted-color: #b9b9c3;
+            --body-bg: #f8f8f8;
+            --card-bg: #ffffff;
+            --border-color: #ebe9f1;
+            --input-border: #d8d6de;
+        }
+        
+        * { font-family: 'Montserrat', Helvetica, Arial, serif; }
+        body { background-color: var(--body-bg); color: var(--body-color); }
+        
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(34, 41, 47, 0.125);
+            border-radius: 0.428rem;
+            box-shadow: 0 4px 24px 0 rgba(34, 41, 47, 0.1);
+        }
+        .card-body { padding: 1.5rem; }
+        .card-header {
+            padding: 1rem 1.5rem;
+            background-color: transparent;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .btn {
+            padding: 0.786rem 1.5rem;
+            font-size: 1rem;
+            line-height: 1;
+            border-radius: 0.358rem;
+            font-weight: 500;
+        }
+        .btn-primary { background-color: var(--primary); border-color: var(--primary); }
+        .btn-success { background-color: var(--success); border-color: var(--success); }
+        .btn-outline-secondary { color: var(--secondary); border-color: var(--secondary); }
+        
+        .form-control {
+            border: 1px solid var(--input-border);
+            border-radius: 0.357rem;
+            padding: 0.438rem 1rem;
+            color: var(--body-color);
+        }
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 3px 10px 0 rgba(34, 41, 47, 0.1);
+        }
+        
+        .badge { padding: 0.3rem 0.5rem; font-size: 85%; font-weight: 600; border-radius: 0.358rem; }
+        .badge-pill { border-radius: 10rem; }
+        .badge-light-success { background: rgba(40, 199, 111, 0.12); color: var(--success); }
+        .badge-light-warning { background: rgba(255, 159, 67, 0.12); color: var(--warning); }
+        .badge-light-danger { background: rgba(234, 84, 85, 0.12); color: var(--danger); }
+        .badge-light-info { background: rgba(0, 207, 232, 0.12); color: var(--info); }
+        .badge-light-primary { background: rgba(115, 103, 240, 0.12); color: var(--primary); }
+        
+        .page-header {
+            background: linear-gradient(118deg, var(--success), rgba(40, 199, 111, 0.7));
+            color: white;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .page-header h4 { font-weight: 600; margin-bottom: 0; }
+        .breadcrumb { background: transparent; padding: 0; margin: 0; font-size: 0.857rem; }
+        .breadcrumb-item, .breadcrumb-item a { color: rgba(255,255,255,0.8); }
+        .breadcrumb-item.active { color: white; }
+        
+        .patient-banner {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.428rem;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .patient-avatar {
+            width: 48px;
+            height: 48px;
+            background: rgba(40, 199, 111, 0.12);
+            color: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        .checklist-section {
+            border: 1px solid var(--border-color);
+            border-radius: 0.428rem;
+            margin-bottom: 1rem;
+        }
+        .checklist-section-header {
+            background: var(--light);
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+            color: var(--heading-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .checklist-section-body {
+            padding: 1rem;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.358rem;
+            margin-bottom: 0.5rem;
+        }
+        .checklist-item:last-child { margin-bottom: 0; }
+        .checklist-item.checked {
+            background: rgba(40, 199, 111, 0.08);
+            border-color: var(--success);
+        }
+        .checklist-item .custom-control { margin-bottom: 0; }
+        
+        .discharge-summary {
+            background: linear-gradient(118deg, var(--success), rgba(40, 199, 111, 0.7));
+            color: white;
+            border-radius: 0.428rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .discharge-summary h3 { font-weight: 700; margin-bottom: 0.5rem; }
+        
+        .instruction-card {
+            border: 2px dashed var(--border-color);
+            border-radius: 0.428rem;
+            padding: 1.5rem;
+            background: var(--light);
+        }
+        .instruction-card h6 {
+            color: var(--heading-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .instruction-card ul {
+            margin-bottom: 0;
+            padding-left: 1.25rem;
+        }
+        .instruction-card li {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-header">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html"><i data-feather="home" style="width:14px;height:14px;"></i></a></li>
+                <li class="breadcrumb-item"><a href="nurse-workflow.html">Enfermagem</a></li>
+                <li class="breadcrumb-item active">Alta</li>
+            </ol>
+        </nav>
+        <div class="d-flex justify-content-between align-items-center">
+            <h4><i data-feather="log-out" class="mr-2"></i>Alta Clínica</h4>
+            <span class="badge" style="background: rgba(255,255,255,0.2);">FR-020</span>
+        </div>
+    </div>
+
+    <div class="container-fluid px-4">
+        <div class="patient-banner d-flex align-items-center">
+            <div class="patient-avatar mr-3">AF</div>
+            <div class="flex-grow-1">
+                <h5 class="mb-1" style="color: var(--heading-color); font-weight: 600;">ALBERTO FERREIRA DA SILVA</h5>
+                <div class="text-muted">
+                    <span class="mr-3"><i data-feather="hash" style="width:14px;height:14px;"></i> 613682</span>
+                    <span class="mr-3"><i data-feather="user" style="width:14px;height:14px;"></i> 76 anos, M</span>
+                    <span class="mr-3"><i data-feather="calendar" style="width:14px;height:14px;"></i> 15/12/2025</span>
+                    <span><i data-feather="activity" style="width:14px;height:14px;"></i> Colonoscopia</span>
+                </div>
+            </div>
+            <div>
+                <span class="badge badge-light-success badge-pill">Pronto para Alta</span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <!-- Discharge Checklist -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0" style="color: var(--heading-color);">
+                            <i data-feather="check-square" class="mr-2" style="color: var(--success);"></i>
+                            Checklist de Alta
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Clinical Criteria -->
+                        <div class="checklist-section">
+                            <div class="checklist-section-header">
+                                <i data-feather="heart" class="mr-2"></i>Critérios Clínicos
+                            </div>
+                            <div class="checklist-section-body">
+                                <div class="checklist-item checked">
+                                    <div class="custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input" id="chk1" checked>
+                                        <label class="custom-control-label" for="chk1">Score Aldrete ≥ 9</label>
+                                    </div>
+                                    <span class="badge badge-light-success ml-auto">9/10</span>
+                                </div>
+                                <div class="checklist-item checked">
+                                    <div class="custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input" id="chk2" checked>
+                                        <label class="custom-control-label" for="chk2">Sinais vitais estáveis (30 min)</label>
+                                    </div>
+                                </div>
+                                <div class="checklist-item checked">
+                                    <div class="custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input" id="chk3" checked>
+                                        <label class="custom-control-label" for="chk3">Sem dor significativa (EVA ≤ 3)</label>
+                                    </div>
+                                </div>
+                                <div class="checklist-item checked">
+                                    <div class="custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input" id="chk4" checked>
+                                        <label class="custom-control-label" for="chk4">Sem náuseas ou vómitos ativos</label>
+                                    </div>
+                                </div>
+                                <div class="checklist-item checked">
+                                    <div class="custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input" id="chk5" checked>
+                                        <label class="custom-control-label" for="chk5">Tolera líquidos por via oral</label>
+                                    </div>
+                                </div>
+                                <div class="checklist-item checked">
+                                    <div class="custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input" id="chk6" checked>
+                                        <label class="custom-control-label" for="chk6">Sem hemorragia ativa</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Administrative Criteria -->
+                        <div class="checklist-section">
+                            <div class="checklist-section-header">
+                                <i data-feather="clipboard" class="mr-2"></i>Critérios Administrativos
+                            </div>
+                            <div class="checklist-section-body">
+                                <div class="checklist-item checked">
+                                    <div class="custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input" id="chk7" checked>
+                                        <label class="custom-control-label" for="chk7">Acompanhante responsável presente</label>
+                                    </div>
+                                    <span class="text-muted ml-auto small">Maria Silva (esposa)</span>
+                                </div>
+                                <div class="checklist-item checked">
+                                    <div class="custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input" id="chk8" checked>
+                                        <label class="custom-control-label" for="chk8">Instruções de alta entregues</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mandatory Conditions -->
+                        <div class="checklist-section">
+                            <div class="checklist-section-header">
+                                <i data-feather="alert-triangle" class="mr-2"></i>Condições Obrigatórias (24 horas)
+                            </div>
+                            <div class="checklist-section-body">
+                                <div class="checklist-item">
+                                    <div class="custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input" id="chk9">
+                                        <label class="custom-control-label" for="chk9">Paciente informado: Não conduzir veículos</label>
+                                    </div>
+                                </div>
+                                <div class="checklist-item">
+                                    <div class="custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input" id="chk10">
+                                        <label class="custom-control-label" for="chk10">Paciente informado: Não operar máquinas</label>
+                                    </div>
+                                </div>
+                                <div class="checklist-item">
+                                    <div class="custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input" id="chk11">
+                                        <label class="custom-control-label" for="chk11">Paciente informado: Não tomar decisões importantes</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Discharge Instructions -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0" style="color: var(--heading-color);">
+                            <i data-feather="file-text" class="mr-2" style="color: var(--primary);"></i>
+                            Instruções de Alta
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="instruction-card mb-3">
+                                    <h6><i data-feather="coffee" class="mr-2"></i>Alimentação</h6>
+                                    <ul>
+                                        <li>Iniciar com líquidos claros</li>
+                                        <li>Progredir para dieta leve nas primeiras 24h</li>
+                                        <li>Evitar alimentos pesados ou gordurosos</li>
+                                        <li>Hidratação adequada</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="instruction-card mb-3">
+                                    <h6><i data-feather="activity" class="mr-2"></i>Atividade</h6>
+                                    <ul>
+                                        <li>Repouso relativo nas primeiras 24h</li>
+                                        <li>Não conduzir veículos</li>
+                                        <li>Evitar esforços físicos intensos</li>
+                                        <li>Retomar atividades normais após 48h</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="instruction-card mb-3">
+                                    <h6><i data-feather="alert-circle" class="mr-2"></i>Sinais de Alarme</h6>
+                                    <ul>
+                                        <li>Dor abdominal intensa ou persistente</li>
+                                        <li>Hemorragia retal significativa</li>
+                                        <li>Febre superior a 38°C</li>
+                                        <li>Náuseas ou vómitos persistentes</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="instruction-card mb-3">
+                                    <h6><i data-feather="phone" class="mr-2"></i>Contactos</h6>
+                                    <ul>
+                                        <li>Unidade de Endoscopia: 21 XXX XXXX</li>
+                                        <li>Urgência (se necessário): 112</li>
+                                        <li>Email: endoscopia@hospital.pt</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Medications -->
+                        <div class="mt-3">
+                            <h6 style="color: var(--heading-color); font-weight: 600;">
+                                <i data-feather="thermometer" class="mr-2"></i>Medicação Prescrita
+                            </h6>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Medicamento</th>
+                                        <th>Dose</th>
+                                        <th>Frequência</th>
+                                        <th>Duração</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Paracetamol</td>
+                                        <td>1g</td>
+                                        <td>8/8h SOS</td>
+                                        <td>3 dias</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Omeprazol</td>
+                                        <td>20mg</td>
+                                        <td>1x/dia</td>
+                                        <td>7 dias</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Follow-up -->
+                        <div class="mt-3">
+                            <h6 style="color: var(--heading-color); font-weight: 600;">
+                                <i data-feather="calendar" class="mr-2"></i>Seguimento
+                            </h6>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Próxima Consulta</label>
+                                        <input type="date" class="form-control" value="2025-12-22">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Médico</label>
+                                        <select class="form-control">
+                                            <option selected>Dr. Manuel Pinto Leite</option>
+                                            <option>Dra. Ana Ferreira</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="col-lg-4">
+                <!-- Discharge Summary -->
+                <div class="discharge-summary mb-4">
+                    <i data-feather="check-circle" style="width:48px;height:48px;" class="mb-2"></i>
+                    <h3>Alta Autorizada</h3>
+                    <p class="mb-0">Todos os critérios cumpridos</p>
+                </div>
+
+                <!-- Procedure Summary -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0" style="color: var(--heading-color);">Resumo do Procedimento</h6>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-sm table-borderless mb-0">
+                            <tr>
+                                <td class="text-muted">Procedimento:</td>
+                                <td class="font-weight-bold">Colonoscopia</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">Data:</td>
+                                <td>15/12/2025</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">Médico:</td>
+                                <td>Dr. Manuel Pinto Leite</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">Início:</td>
+                                <td>09:15</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">Fim:</td>
+                                <td>09:45</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">Sedação:</td>
+                                <td>Propofol 120mg</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">Achados:</td>
+                                <td>Pólipos removidos (x2)</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Aldrete Final -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0" style="color: var(--heading-color);">Score Final Aldrete</h6>
+                    </div>
+                    <div class="card-body text-center">
+                        <div style="font-size: 3rem; font-weight: 700; color: var(--success);">9</div>
+                        <div class="text-muted">de 10 pontos</div>
+                        <div class="progress mt-3" style="height: 8px;">
+                            <div class="progress-bar bg-success" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Signatures -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0" style="color: var(--heading-color);">Validações</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <i data-feather="user-check" class="mr-2" style="color: var(--success);"></i>
+                            <div>
+                                <div class="font-weight-bold">Enfermeiro</div>
+                                <small class="text-muted">Ana Santos - 11:30</small>
+                            </div>
+                            <span class="badge badge-light-success ml-auto">Validado</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i data-feather="user-check" class="mr-2" style="color: var(--success);"></i>
+                            <div>
+                                <div class="font-weight-bold">Médico</div>
+                                <small class="text-muted">Dr. Manuel Pinto Leite - 11:35</small>
+                            </div>
+                            <span class="badge badge-light-success ml-auto">Validado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <button class="btn btn-primary btn-block mb-2">
+                    <i data-feather="printer" style="width:16px;height:16px;" class="mr-2"></i>
+                    Imprimir Alta
+                </button>
+                <button class="btn btn-success btn-block">
+                    <i data-feather="check-circle" style="width:16px;height:16px;" class="mr-2"></i>
+                    Confirmar Alta
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>feather.replace();</script>
+</body>
+</html>

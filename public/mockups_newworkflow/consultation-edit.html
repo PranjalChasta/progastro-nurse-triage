@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="pt" class="light-layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Preparação | FR-006</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #7367f0;
+            --secondary: #82868b;
+            --success: #28c76f;
+            --info: #00cfe8;
+            --warning: #ff9f43;
+            --danger: #ea5455;
+            --light: #f6f6f6;
+            --dark: #4b4b4b;
+            --body-color: #6e6b7b;
+            --heading-color: #5e5873;
+            --muted-color: #b9b9c3;
+            --body-bg: #f8f8f8;
+            --card-bg: #ffffff;
+            --border-color: #ebe9f1;
+            --input-border: #d8d6de;
+        }
+
+        * { font-family: 'Montserrat', Helvetica, Arial, serif; }
+        body { background-color: var(--body-bg); color: var(--body-color); }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(34, 41, 47, 0.125);
+            border-radius: 0.428rem;
+            box-shadow: 0 4px 24px 0 rgba(34, 41, 47, 0.1);
+        }
+        .card-body { padding: 1.5rem; }
+        .card-header {
+            padding: 1rem 1.5rem;
+            background-color: transparent;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .btn {
+            padding: 0.786rem 1.5rem;
+            font-size: 1rem;
+            line-height: 1;
+            border-radius: 0.358rem;
+            font-weight: 500;
+        }
+        .btn-sm { padding: 0.486rem 1rem; font-size: 0.9rem; }
+        .btn-primary { background-color: var(--primary); border-color: var(--primary); }
+        .btn-success { background-color: var(--success); border-color: var(--success); }
+        .btn-outline-secondary { color: var(--secondary); border-color: var(--secondary); }
+        .btn-outline-danger { color: var(--danger); border-color: var(--danger); }
+
+        .form-control, .custom-select {
+            border: 1px solid var(--input-border);
+            border-radius: 0.357rem;
+            padding: 0.438rem 1rem;
+            color: var(--body-color);
+        }
+        .form-control:focus, .custom-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 3px 10px 0 rgba(34, 41, 47, 0.1);
+        }
+
+        .badge { padding: 0.3rem 0.5rem; font-size: 85%; font-weight: 600; border-radius: 0.358rem; }
+        .badge-pill { border-radius: 10rem; }
+        .badge-light-success { background: rgba(40, 199, 111, 0.12); color: var(--success); }
+        .badge-light-warning { background: rgba(255, 159, 67, 0.12); color: var(--warning); }
+        .badge-light-danger { background: rgba(234, 84, 85, 0.12); color: var(--danger); }
+        .badge-light-info { background: rgba(0, 207, 232, 0.12); color: var(--info); }
+        .badge-light-primary { background: rgba(115, 103, 240, 0.12); color: var(--primary); }
+
+        .page-header {
+            background: linear-gradient(118deg, var(--primary), rgba(115, 103, 240, 0.7));
+            color: white;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .page-header h4 { font-weight: 600; margin-bottom: 0; }
+        .breadcrumb { background: transparent; padding: 0; margin: 0; font-size: 0.857rem; }
+        .breadcrumb-item, .breadcrumb-item a { color: rgba(255,255,255,0.8); }
+        .breadcrumb-item.active { color: white; }
+
+        /* Patient Banner */
+        .patient-banner {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.428rem;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .patient-avatar {
+            width: 56px;
+            height: 56px;
+            background: rgba(115, 103, 240, 0.12);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.25rem;
+        }
+
+        /* Sidebar Tabs */
+        .sidebar-tabs {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.428rem;
+            overflow: hidden;
+        }
+        .sidebar-tabs .nav-link {
+            padding: 1rem 1.25rem;
+            border: none;
+            border-left: 3px solid transparent;
+            border-radius: 0;
+            color: var(--body-color);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+        .sidebar-tabs .nav-link:hover {
+            background: rgba(115, 103, 240, 0.04);
+            color: var(--primary);
+        }
+        .sidebar-tabs .nav-link.active {
+            background: rgba(115, 103, 240, 0.08);
+            border-left-color: var(--primary);
+            color: var(--primary);
+        }
+        .sidebar-tabs .nav-link .badge {
+            margin-left: auto;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-weight: 600;
+            color: var(--heading-color);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        /* Medication/Pathology Tags */
+        .tag-item {
+            display: inline-flex;
+            align-items: center;
+            background: var(--light);
+            border: 1px solid var(--border-color);
+            border-radius: 0.358rem;
+            padding: 0.5rem 0.75rem;
+            margin: 0.25rem;
+            font-size: 0.9rem;
+        }
+        .tag-item .remove {
+            margin-left: 0.5rem;
+            cursor: pointer;
+            color: var(--danger);
+        }
+        .tag-item.suspended {
+            background: rgba(255, 159, 67, 0.12);
+            border-color: var(--warning);
+        }
+
+        /* File Upload Area */
+        .file-upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 0.428rem;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .file-upload-area:hover {
+            border-color: var(--primary);
+            background: rgba(115, 103, 240, 0.04);
+        }
+        .file-upload-area i { color: var(--primary); }
+
+        /* File List */
+        .file-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.358rem;
+            margin-bottom: 0.5rem;
+        }
+        .file-item .file-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(115, 103, 240, 0.12);
+            border-radius: 0.358rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+
+        /* Custom Checkbox/Radio Styling */
+        .custom-control-input:checked ~ .custom-control-label::before {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Footer Actions */
+        .footer-actions {
+            position: sticky;
+            bottom: 0;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 1rem 1.5rem;
+            margin: 0 -1.5rem -1.5rem;
+        }
+
+        /* Past Consultation Card */
+        .past-consultation-card {
+            border: 1px solid var(--border-color);
+            border-radius: 0.428rem;
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.75rem;
+            background: var(--card-bg);
+            transition: all 0.15s;
+        }
+        .past-consultation-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px rgba(115, 103, 240, 0.12);
+        }
+        .past-consultation-card .episode-badge {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 0.25rem;
+        }
+
+        /* Exam Date Card (readonly) */
+        .exam-date-card {
+            border: 1px solid var(--border-color);
+            border-radius: 0.428rem;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            background: var(--light);
+        }
+        .exam-date-card .date-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 0.358rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Inline Yes/No radio group */
+        .inline-radio-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .inline-radio-group .custom-control { padding-left: 1.5rem; }
+        .inline-radio-group .form-control { flex: 1; min-width: 150px; }
+
+        /* Pathology question row */
+        .pathology-question {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .pathology-question:last-child { border-bottom: none; }
+        .pathology-question label.question-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--heading-color);
+            margin-bottom: 0.25rem;
+            text-transform: uppercase;
+        }
+
+        /* Auxiliary method row (Preparação tab) */
+        .aux-method-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.5rem 0;
+        }
+        .aux-method-row .custom-control { min-width: 120px; }
+
+        /* Consultation metadata footer */
+        .consultation-meta {
+            background: var(--light);
+            border: 1px solid var(--border-color);
+            border-radius: 0.428rem;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        /* MCDT Card (Anexos e Documentação) */
+        .mcdt-card {
+            border: 1px solid var(--border-color);
+            border-radius: 0.428rem;
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.75rem;
+            background: var(--card-bg);
+            transition: all 0.15s;
+        }
+        .mcdt-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px rgba(115, 103, 240, 0.08);
+        }
+        .mcdt-card.verified {
+            border-left: 3px solid var(--success);
+        }
+        .mcdt-card.pending {
+            border-left: 3px solid var(--warning);
+        }
+        .mcdt-card .mcdt-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+        .mcdt-card .mcdt-header .mcdt-title {
+            font-weight: 600;
+            color: var(--heading-color);
+            display: flex;
+            align-items: center;
+        }
+        .mcdt-card .mcdt-body {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        .mcdt-card .mcdt-file-zone {
+            border: 1px dashed var(--border-color);
+            border-radius: 0.358rem;
+            padding: 0.5rem 0.75rem;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: var(--muted-color);
+            min-width: 140px;
+            transition: all 0.15s;
+        }
+        .mcdt-card .mcdt-file-zone:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .mcdt-card .mcdt-file-zone.has-file {
+            border-color: var(--success);
+            color: var(--success);
+            background: rgba(40, 199, 111, 0.04);
+        }
+        .mcdt-card .verification-log {
+            font-size: 0.8rem;
+            color: var(--muted-color);
+            margin-top: 0.25rem;
+        }
+
+        /* Verification checklist item (for non-MCDT verifications) */
+        .verif-checklist-item {
+            border: 1px solid var(--border-color);
+            border-radius: 0.428rem;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .verif-checklist-item.checked {
+            border-color: var(--success);
+            background: rgba(40, 199, 111, 0.04);
+        }
+        .verif-checklist-item.unchecked {
+            border-color: var(--warning);
+            background: rgba(255, 159, 67, 0.04);
+        }
+
+        /* Suspended medication row */
+        .table .row-suspended {
+            background: rgba(255, 159, 67, 0.08);
+        }
+        .table .row-suspended td {
+            border-color: rgba(255, 159, 67, 0.2);
+        }
+        .suspension-details {
+            font-size: 0.8rem;
+            color: var(--warning);
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Header -->
+    <div class="page-header">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html"><i data-feather="home" style="width:14px;height:14px;"></i></a></li>
+                <li class="breadcrumb-item"><a href="consultation-list.html">Consultas Preparação</a></li>
+                <li class="breadcrumb-item active">Editar Consulta</li>
+            </ol>
+        </nav>
+        <div class="d-flex justify-content-between align-items-center">
+            <h4><i data-feather="edit-3" class="mr-2"></i>Consulta de Preparação</h4>
+            <span class="badge" style="background: rgba(255,255,255,0.2);">FR-006</span>
+        </div>
+    </div>
+
+    <div class="container-fluid px-4">
+        <!-- Patient Banner -->
+        <div class="patient-banner d-flex align-items-center">
+            <div class="patient-avatar mr-3">AF</div>
+            <div class="flex-grow-1">
+                <h5 class="mb-1" style="color: var(--heading-color); font-weight: 600;">ALBERTO FERREIRA DA SILVA</h5>
+                <div class="text-muted">
+                    <span class="mr-3"><i data-feather="hash" style="width:14px;height:14px;"></i> 613682</span>
+                    <span class="mr-3"><i data-feather="user" style="width:14px;height:14px;"></i> 76 anos, M</span>
+                    <span class="mr-3"><i data-feather="calendar" style="width:14px;height:14px;"></i> Exame: 15/12/2025</span>
+                    <span><i data-feather="activity" style="width:14px;height:14px;"></i> Colonoscopia</span>
+                </div>
+            </div>
+            <div class="text-right">
+                <span class="badge badge-light-info badge-pill">Em Curso</span>
+                <div class="text-muted small mt-1">Enfermeiro: Ana Santos</div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- ========================================================= -->
+            <!-- SIDEBAR NAVIGATION (9 tabs)                               -->
+            <!-- ========================================================= -->
+            <div class="col-lg-3 mb-4">
+                <div class="sidebar-tabs">
+                    <ul class="nav nav-pills flex-column" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" data-toggle="tab" href="#tab-episodio">
+                                <i data-feather="calendar" style="width:18px;height:18px;" class="mr-2"></i>
+                                Episódio / Exame
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-toggle="tab" href="#tab-dados">
+                                <i data-feather="user" style="width:18px;height:18px;" class="mr-2"></i>
+                                Dados Gerais
+                                <span class="badge badge-light-success">&#10003;</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-toggle="tab" href="#tab-antecedentes">
+                                <i data-feather="book-open" style="width:18px;height:18px;" class="mr-2"></i>
+                                Antecedentes e Patologias
+                                <span class="badge badge-light-primary">3</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-toggle="tab" href="#tab-medicacao">
+                                <i data-feather="thermometer" style="width:18px;height:18px;" class="mr-2"></i>
+                                Medicação e Suspensões
+                                <span class="badge badge-light-warning">2 susp.</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-toggle="tab" href="#tab-alergias">
+                                <i data-feather="alert-triangle" style="width:18px;height:18px;" class="mr-2"></i>
+                                Alergias
+                                <span class="badge badge-light-danger">1</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-toggle="tab" href="#tab-preparacao">
+                                <i data-feather="clipboard" style="width:18px;height:18px;" class="mr-2"></i>
+                                Preparação
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" data-toggle="tab" href="#tab-anexos">
+                                <i data-feather="file-text" style="width:18px;height:18px;" class="mr-2"></i>
+                                Anexos e Documentação
+                                <span class="badge badge-light-warning">3/5</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-toggle="tab" href="#tab-historico">
+                                <i data-feather="clock" style="width:18px;height:18px;" class="mr-2"></i>
+                                Consultas Anteriores
+                                <span class="badge badge-light-primary">2</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Status Summary -->
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <h6 class="font-weight-bold mb-3" style="color: var(--heading-color);">Estado da Consulta</h6>
+                        <div class="progress mb-2" style="height: 8px;">
+                            <div class="progress-bar" style="width: 75%; background: var(--primary);"></div>
+                        </div>
+                        <small class="text-muted">6 de 8 secções completas</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- TAB CONTENT                                               -->
+            <!-- ========================================================= -->
+            <div class="col-lg-9">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="tab-content">
+
+                            <!-- ============================================ -->
+                            <!-- Tab 1: Episódio / Exame                      -->
+                            <!-- ============================================ -->
+                            <div class="tab-pane fade show active" id="tab-episodio">
+                                <h5 class="section-title">
+                                    <i data-feather="calendar" class="mr-2" style="color: var(--primary);"></i>
+                                    Dados do Episódio / Exame
+                                </h5>
+
+                                <!-- Datas do Episódio -->
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Data Marcação de Exame</label>
+                                            <input type="date" class="form-control" value="2025-12-17">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Hora do Exame</label>
+                                            <input type="time" class="form-control" value="09:30">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Data/Hora Consulta</label>
+                                            <input type="text" class="form-control" value="15/12/2025 11:42" readonly style="background: var(--light);">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Exames Agendados (readonly cards) -->
+                                <h6 class="font-weight-bold mb-3" style="color: var(--heading-color);">
+                                    <i data-feather="clipboard" style="width:16px;height:16px;" class="mr-1"></i>
+                                    Exames Agendados
+                                </h6>
+
+                                <div class="exam-date-card">
+                                    <div class="date-icon" style="background: rgba(115, 103, 240, 0.12); color: var(--primary);">
+                                        <i data-feather="activity" style="width:24px;height:24px;"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="font-weight-bold" style="color: var(--heading-color);">Colonoscopia Total</div>
+                                        <div class="text-muted small">
+                                            <span class="mr-3"><i data-feather="calendar" style="width:12px;height:12px;"></i> 17/12/2025 09:30</span>
+                                            <span><i data-feather="map-pin" style="width:12px;height:12px;"></i> Sala 2</span>
+                                        </div>
+                                    </div>
+                                    <span class="badge badge-light-info">Agendado</span>
+                                </div>
+
+                                <div class="exam-date-card">
+                                    <div class="date-icon" style="background: rgba(255, 159, 67, 0.12); color: var(--warning);">
+                                        <i data-feather="zap" style="width:24px;height:24px;"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="font-weight-bold" style="color: var(--heading-color);">Anestesia</div>
+                                        <div class="text-muted small">
+                                            <span class="mr-3"><i data-feather="calendar" style="width:12px;height:12px;"></i> 17/12/2025 09:30</span>
+                                            <span><i data-feather="map-pin" style="width:12px;height:12px;"></i> Sala 2</span>
+                                        </div>
+                                    </div>
+                                    <span class="badge badge-light-warning">Agendado</span>
+                                </div>
+
+                                <!-- Motivos de Exame -->
+                                <div class="form-group mt-4">
+                                    <label class="font-weight-bold">Motivos de Exame</label>
+                                    <select class="form-control" id="selectMotivos" multiple>
+                                        <option selected>Vigilância</option>
+                                        <option>Rastreio</option>
+                                        <option>Diagnóstico</option>
+                                        <option>Controlo pós-polipectomia</option>
+                                        <option>Controlo pós-cirurgia</option>
+                                        <option>Hemorragia digestiva</option>
+                                        <option>Anemia ferropénica</option>
+                                        <option>Alteração do trânsito intestinal</option>
+                                        <option>Dor abdominal</option>
+                                        <option>Perda de peso</option>
+                                        <option>Doença inflamatória intestinal</option>
+                                        <option>Disfagia</option>
+                                        <option>Refluxo gastroesofágico</option>
+                                        <option>Seguimento de neoplasia</option>
+                                        <option>Antecedentes familiares</option>
+                                        <option>Outro</option>
+                                    </select>
+                                    <small class="text-muted">Selecionar uma ou mais opções</small>
+                                </div>
+                            </div>
+
+                            <!-- ============================================ -->
+                            <!-- Tab 2: Dados Gerais                          -->
+                            <!-- ============================================ -->
+                            <div class="tab-pane fade" id="tab-dados">
+                                <h5 class="section-title">
+                                    <i data-feather="user" class="mr-2" style="color: var(--primary);"></i>
+                                    Dados Gerais do Paciente
+                                </h5>
+
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Peso (kg)</label>
+                                            <input type="number" class="form-control" value="78" step="0.1">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Altura (cm)</label>
+                                            <input type="number" class="form-control" value="172">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">IMC</label>
+                                            <input type="text" class="form-control" value="26.4" readonly style="background: var(--light);">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Classificação</label>
+                                            <span class="badge badge-light-warning d-block py-2 mt-1">Excesso de Peso</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Hábitos Intestinais</label>
+                                            <select class="form-control">
+                                                <option>Regular</option>
+                                                <option selected>Irregular</option>
+                                                <option>Obstipação</option>
+                                                <option>Diarreia</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Hábitos Alcoólicos</label>
+                                            <select class="form-control">
+                                                <option selected>Ocasional</option>
+                                                <option>Não consome</option>
+                                                <option>Consumo regular</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Hábitos Tabágicos / Fumador</label>
+                                            <select class="form-control">
+                                                <option>Não fumador</option>
+                                                <option selected>Ex-fumador</option>
+                                                <option>Fumador ativo</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">N.º Cigarros/dia</label>
+                                            <input type="text" class="form-control" value="Não" placeholder="Número ou 'Não'">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Dieta Especial</label>
+                                            <textarea class="form-control" rows="2">Diabético - evitar açúcares simples</textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Dieta (Preparação)</label>
+                                            <div class="mt-1">
+                                                <div class="custom-control custom-radio custom-control-inline">
+                                                    <input type="radio" class="custom-control-input" id="dieta3" name="dieta" value="3">
+                                                    <label class="custom-control-label" for="dieta3">3 Dias</label>
+                                                </div>
+                                                <div class="custom-control custom-radio custom-control-inline">
+                                                    <input type="radio" class="custom-control-input" id="dieta5" name="dieta" value="5">
+                                                    <label class="custom-control-label" for="dieta5">5 Dias</label>
+                                                </div>
+                                                <div class="custom-control custom-radio custom-control-inline">
+                                                    <input type="radio" class="custom-control-input" id="dietaOutra" name="dieta" value="outra" checked>
+                                                    <label class="custom-control-label" for="dietaOutra">Outra</label>
+                                                </div>
+                                            </div>
+                                            <input type="text" class="form-control mt-2" value="Dieta líquida" placeholder="Especificar dieta...">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Observações Gerais</label>
+                                    <textarea class="form-control" rows="3" placeholder="Notas adicionais sobre o paciente...">Paciente colaborante, bem informado sobre o procedimento. Vive com a esposa.</textarea>
+                                </div>
+                            </div>
+
+                            <!-- ============================================ -->
+                            <!-- Tab 3: Antecedentes e Patologias (MERGED)    -->
+                            <!-- ============================================ -->
+                            <div class="tab-pane fade" id="tab-antecedentes">
+                                <h5 class="section-title">
+                                    <i data-feather="book-open" class="mr-2" style="color: var(--primary);"></i>
+                                    Antecedentes e Patologias
+                                </h5>
+
+                                <!-- Cirurgias Prévias -->
+                                <h6 class="font-weight-bold mb-3" style="color: var(--heading-color);">Cirurgias Prévias</h6>
+                                <div class="form-group">
+                                    <textarea class="form-control" rows="3" placeholder="Descrever cirurgias anteriores...">Intestino (devido neoplasia)- 2003</textarea>
+                                </div>
+
+                                <hr>
+
+                                <!-- Antecedentes Familiares -->
+                                <h6 class="font-weight-bold mb-3" style="color: var(--heading-color);">Antecedentes Familiares</h6>
+                                <div class="row mb-2">
+                                    <div class="col-md-4">
+                                        <div class="custom-control custom-checkbox">
+                                            <input type="checkbox" class="custom-control-input" id="fam_cacolon">
+                                            <label class="custom-control-label" for="fam_cacolon">Ca Colon</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div class="form-group">
+                                            <label class="small text-muted">Familiar:</label>
+                                            <input type="text" class="form-control form-control-sm" placeholder="Grau de parentesco...">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-2">
+                                    <div class="col-md-4">
+                                        <div class="custom-control custom-checkbox">
+                                            <input type="checkbox" class="custom-control-input" id="fam_cagastrico">
+                                            <label class="custom-control-label" for="fam_cagastrico">Ca Gástrico</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div class="form-group">
+                                            <label class="small text-muted">Familiar:</label>
+                                            <input type="text" class="form-control form-control-sm" placeholder="Grau de parentesco...">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <div class="custom-control custom-checkbox">
+                                            <input type="checkbox" class="custom-control-input" id="fam_outro" checked>
+                                            <label class="custom-control-label" for="fam_outro">Outro</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <input type="text" class="form-control form-control-sm" value="Nega">
+                                    </div>
+                                </div>
+
+                                <hr>
+
+                                <!-- Antecedentes Pessoais / Patologias Associadas (Sim/Não screening) -->
+                                <h6 class="font-weight-bold mb-3" style="color: var(--heading-color);">Antecedentes Pessoais / Patologias Associadas</h6>
+
+                                <div class="pathology-question">
+                                    <label class="question-label">Patologia Cardíaca</label>
+                                    <div class="inline-radio-group">
+                                        <div class="custom-control custom-radio">
+                                            <input type="radio" class="custom-control-input" id="cardiac_nao" name="cardiac" checked>
+                                            <label class="custom-control-label" for="cardiac_nao">Não</label>
+                                        </div>
+                                        <div class="custom-control custom-radio">
+                                            <input type="radio" class="custom-control-input" id="cardiac_sim" name="cardiac">
+                                            <label class="custom-control-label" for="cardiac_sim">Sim</label>
+                                        </div>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Quais?">
+                                    </div>
+                                </div>
+
+                                <div class="pathology-question">
+                                    <label class="question-label">Dor no Peito Quando Sobe Escadas</label>
+                                    <div class="inline-radio-group">
+                                        <div class="custom-control custom-radio">
+                                            <input type="radio" class="custom-control-input" id="dorpeito_nao" name="dorpeito" checked>
+                                            <label class="custom-control-label" for="dorpeito_nao">Não</label>
+                                        </div>
+                                        <div class="custom-control custom-radio">
+                                            <input type="radio" class="custom-control-input" id="dorpeito_sim" name="dorpeito">
+                                            <label class="custom-control-label" for="dorpeito_sim">Sim</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pathology-question">
+                                    <label class="question-label">Pacemaker ou Desfibrilhador?</label>
+                                    <div class="inline-radio-group">
+                                        <div class="custom-control custom-radio">
+                                            <input type="radio" class="custom-control-input" id="pacemaker_nao" name="pacemaker" checked>
+                                            <label class="custom-control-label" for="pacemaker_nao">Não</label>
+                                        </div>
+                                        <div class="custom-control custom-radio">
+                                            <input type="radio" class="custom-control-input" id="pacemaker_sim" name="pacemaker">
+                                            <label class="custom-control-label" for="pacemaker_sim">Sim</label>
+                                        </div>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Quais?">
+                                    </div>
+                                </div>
+
+                                <div class="pathology-question">
+                                    <label class="question-label">Patologia Respiratória</label>
+                                    <div class="inline-radio-group">
+                                        <div class="custom-control custom-radio">
+                                            <input type="radio" class="custom-control-input" id="resp_nao" name="resp" checked>
+                                            <label class="custom-control-label" for="resp_nao">Não</label>
+                                        </div>
+                                        <div class="custom-control custom-radio">
+                                            <input type="radio" class="custom-control-input" id="resp_sim" name="resp">
+                                            <label class="custom-control-label" for="resp_sim">Sim</label>
+                                        </div>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Quais?">
+                                    </div>
+                                </div>
+
+                                <div class="pathology-question">
+                                    <label class="question-label">Asma</label>
+                                    <div class="inline-radio-group">
+                                        <div class="custom-control custom-radio">
+                                            <input type="radio" class="custom-control-input" id="asma_nao" name="asma" checked>
+                                            <label class="custom-control-label" for="asma_nao">Não</label>
+                                        </div>
+                                        <div class="custom-control custom-radio">
+                                            <input type="radio" class="custom-control-input" id="asma_sim" name="asma">
+                                            <label class="custom-control-label" for="asma_sim">Sim</label>
+                                        </div>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Quais?">
+                                    </div>
+                                </div>
+
+                                <div class="pathology-question">
+                                    <label class="question-label">Bronquite</label>
+                                    <div class="inline-radio-group">
+                                        <div class="custom-control custom-radio">
+                                            <input type="radio" class="custom-control-input" id="bronq_nao" name="bronq" checked>
+                                            <label class="custom-control-label" for="bronq_nao">Não</label>
+                                        </div>
+                                        <div class="custom-control custom-radio">
+                                            <input type="radio" class="custom-control-input" id="bronq_sim" name="bronq">
+                                            <label class="custom-control-label" for="bronq_sim">Sim</label>
+                                        </div>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Quais?">
+                                    </div>
+                                </div>
+
+                                <div class="pathology-question">
+                                    <label class="question-label">Patologia Endócrina</label>
+                                    <div class="inline-radio-group">
+                                        <div class="custom-control custom-radio">
+                                            <input type="radio" class="custom-control-input" id="endoc_nao" name="endoc" checked>
+                                            <label class="custom-control-label" for="endoc_nao">Não</label>
+                                        </div>
+                                        <div class="custom-control custom-radio">
+                                            <input type="radio" class="custom-control-input" id="endoc_sim" name="endoc">
+                                            <label class="custom-control-label" for="endoc_sim">Sim</label>
+                                        </div>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Quais?">
+                                    </div>
+                                </div>
+
+                                <div class="pathology-question">
+                                    <label class="question-label">Patologia Renal</label>
+                                    <div class="inline-radio-group">
+                                        <div class="custom-control custom-radio">
+                                            <input type="radio" class="custom-control-input" id="renal_nao" name="renal" checked>
+                                            <label class="custom-control-label" for="renal_nao">Não</label>
+                                        </div>
+                                        <div class="custom-control custom-radio">
+                                            <input type="radio" class="custom-control-input" id="renal_sim" name="renal">
+                                            <label class="custom-control-label" for="renal_sim">Sim</label>
+                                        </div>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Quais?">
+                                    </div>
+                                </div>
+
+                                <div class="pathology-question">
+                                    <label class="question-label">Patologia Hepática</label>
+                                    <div class="inline-radio-group">
+                                        <div class="custom-control custom-radio">
+                                            <input type="radio" class="custom-control-input" id="hepat_nao" name="hepat" checked>
+                                            <label class="custom-control-label" for="hepat_nao">Não</label>
+                                        </div>
+                                        <div class="custom-control custom-radio">
+                                            <input type="radio" class="custom-control-input" id="hepat_sim" name="hepat">
+                                            <label class="custom-control-label" for="hepat_sim">Sim</label>
+                                        </div>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Quais?">
+                                    </div>
+                                </div>
+
+                                <hr>
+
+                                <!-- Outros Antecedentes -->
+                                <h6 class="font-weight-bold mb-3" style="color: var(--heading-color);">Outros Antecedentes</h6>
+                                <div class="row mb-3">
+                                    <div class="col-md-8">
+                                        <select class="form-control" id="selectOutrosAntecedentes">
+                                            <option value="">Adicionar antecedente...</option>
+                                            <option>Dislipidemia</option>
+                                            <option>HTA</option>
+                                            <option>Diabetes</option>
+                                            <option>Obesidade</option>
+                                            <option>AVC</option>
+                                            <option>Enfarte</option>
+                                            <option>Trombose</option>
+                                            <option>Epilepsia</option>
+                                            <option>Depressão</option>
+                                            <option>Outro</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button class="btn btn-primary btn-block">
+                                            <i data-feather="plus" style="width:16px;height:16px;" class="mr-1"></i>
+                                            Adicionar
+                                        </button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <span class="tag-item">
+                                        Dislipidemia
+                                        <i data-feather="x" style="width:14px;height:14px;" class="remove"></i>
+                                    </span>
+                                    <span class="tag-item">
+                                        HTA
+                                        <i data-feather="x" style="width:14px;height:14px;" class="remove"></i>
+                                    </span>
+                                </div>
+
+                                <hr>
+
+                                <!-- Patologias Registadas (merged from old tab-patologias) -->
+                                <h6 class="font-weight-bold mb-3" style="color: var(--heading-color);">
+                                    <i data-feather="heart" style="width:16px;height:16px;color:var(--danger);" class="mr-1"></i>
+                                    Patologias Registadas
+                                </h6>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-8">
+                                        <select class="form-control" id="selectPathology">
+                                            <option value="">Selecionar patologia para adicionar...</option>
+                                            <option>Diabetes Mellitus tipo 1</option>
+                                            <option>Diabetes Mellitus tipo 2</option>
+                                            <option>Hipertensão Arterial</option>
+                                            <option>Insuficiência Cardíaca</option>
+                                            <option>Fibrilhação Auricular</option>
+                                            <option>DPOC</option>
+                                            <option>Asma</option>
+                                            <option>Doença Renal Crónica</option>
+                                            <option>Hepatite</option>
+                                            <option>Neoplasia</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button class="btn btn-primary btn-block">
+                                            <i data-feather="plus" style="width:16px;height:16px;" class="mr-1"></i>
+                                            Adicionar
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <span class="tag-item">
+                                        <i data-feather="heart" style="width:14px;height:14px;color:var(--danger);" class="mr-2"></i>
+                                        Hipertensão Arterial
+                                        <span class="badge badge-light-info ml-2">Controlada</span>
+                                        <i data-feather="x" style="width:14px;height:14px;" class="remove"></i>
+                                    </span>
+                                    <span class="tag-item">
+                                        <i data-feather="droplet" style="width:14px;height:14px;color:var(--warning);" class="mr-2"></i>
+                                        Diabetes Mellitus tipo 2
+                                        <span class="badge badge-light-warning ml-2">Monitorizar</span>
+                                        <i data-feather="x" style="width:14px;height:14px;" class="remove"></i>
+                                    </span>
+                                    <span class="tag-item">
+                                        <i data-feather="wind" style="width:14px;height:14px;color:var(--info);" class="mr-2"></i>
+                                        DPOC
+                                        <span class="badge badge-light-success ml-2">Estável</span>
+                                        <i data-feather="x" style="width:14px;height:14px;" class="remove"></i>
+                                    </span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Notas sobre Patologias</label>
+                                    <textarea class="form-control" rows="3" placeholder="Observações relevantes...">HTA diagnosticada há 15 anos, controlada com medicação. DM2 há 8 anos, HbA1c 7.2%. DPOC ligeira.</textarea>
+                                </div>
+                            </div>
+
+                            <!-- ============================================ -->
+                            <!-- Tab 4: Medicação e Suspensões (MERGED)       -->
+                            <!-- ============================================ -->
+                            <div class="tab-pane fade" id="tab-medicacao">
+                                <h5 class="section-title">
+                                    <i data-feather="thermometer" class="mr-2" style="color: var(--primary);"></i>
+                                    Medicação Habitual e Suspensões
+                                </h5>
+
+                                <div class="alert alert-warning d-flex align-items-center mb-4">
+                                    <i data-feather="alert-triangle" class="mr-2"></i>
+                                    <strong>Atenção:</strong>&nbsp;Verificar suspensão de anticoagulantes/antiagregantes conforme protocolo
+                                </div>
+
+                                <!-- Add medication form -->
+                                <div class="row mb-4">
+                                    <div class="col-md-3">
+                                        <input type="text" class="form-control" placeholder="Nome do medicamento...">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <input type="text" class="form-control" placeholder="Dose">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <select class="form-control">
+                                            <option>1x/dia</option>
+                                            <option>2x/dia</option>
+                                            <option>3x/dia</option>
+                                            <option>SOS</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <select class="form-control">
+                                            <option>Oral</option>
+                                            <option>SC</option>
+                                            <option>IM</option>
+                                            <option>IV</option>
+                                            <option>Tópico</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button class="btn btn-primary btn-block">
+                                            <i data-feather="plus" style="width:16px;height:16px;" class="mr-1"></i>
+                                            Adicionar
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Unified medication table with Estado + Suspender -->
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Medicamento</th>
+                                                <th>Dose</th>
+                                                <th>Frequência</th>
+                                                <th>Via</th>
+                                                <th>Estado</th>
+                                                <th>Suspensão</th>
+                                                <th>Ações</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Lisinopril</strong></td>
+                                                <td>20mg</td>
+                                                <td>1x/dia (manhã)</td>
+                                                <td>Oral</td>
+                                                <td><span class="badge badge-light-success">Ativo</span></td>
+                                                <td>—</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-warning mr-1" title="Suspender"><i data-feather="pause-circle" style="width:14px;height:14px;"></i></button>
+                                                    <button class="btn btn-sm btn-outline-primary mr-1"><i data-feather="edit" style="width:14px;height:14px;"></i></button>
+                                                    <button class="btn btn-sm btn-outline-danger"><i data-feather="trash-2" style="width:14px;height:14px;"></i></button>
+                                                </td>
+                                            </tr>
+                                            <tr class="row-suspended">
+                                                <td>
+                                                    <strong>Metformina</strong>
+                                                    <div class="suspension-details">
+                                                        <i data-feather="pause-circle" style="width:12px;height:12px;"></i>
+                                                        Suspensa — Preparação intestinal
+                                                    </div>
+                                                </td>
+                                                <td>850mg</td>
+                                                <td>2x/dia</td>
+                                                <td>Oral</td>
+                                                <td><span class="badge badge-light-warning">Suspensa</span></td>
+                                                <td>
+                                                    <small>1 dia antes<br>Retomar: 15/12/2025</small>
+                                                </td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-success mr-1" title="Reativar"><i data-feather="play-circle" style="width:14px;height:14px;"></i></button>
+                                                    <button class="btn btn-sm btn-outline-primary mr-1"><i data-feather="edit" style="width:14px;height:14px;"></i></button>
+                                                    <button class="btn btn-sm btn-outline-danger"><i data-feather="trash-2" style="width:14px;height:14px;"></i></button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Atorvastatina</strong></td>
+                                                <td>20mg</td>
+                                                <td>1x/dia (noite)</td>
+                                                <td>Oral</td>
+                                                <td><span class="badge badge-light-success">Ativo</span></td>
+                                                <td>—</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-warning mr-1" title="Suspender"><i data-feather="pause-circle" style="width:14px;height:14px;"></i></button>
+                                                    <button class="btn btn-sm btn-outline-primary mr-1"><i data-feather="edit" style="width:14px;height:14px;"></i></button>
+                                                    <button class="btn btn-sm btn-outline-danger"><i data-feather="trash-2" style="width:14px;height:14px;"></i></button>
+                                                </td>
+                                            </tr>
+                                            <tr class="row-suspended">
+                                                <td>
+                                                    <strong>AAS</strong>
+                                                    <div class="suspension-details">
+                                                        <i data-feather="pause-circle" style="width:12px;height:12px;"></i>
+                                                        Suspensa — Risco hemorrágico (polipectomia)
+                                                    </div>
+                                                </td>
+                                                <td>100mg</td>
+                                                <td>1x/dia</td>
+                                                <td>Oral</td>
+                                                <td><span class="badge badge-light-warning">Suspensa</span></td>
+                                                <td>
+                                                    <small>3 dias antes<br>Retomar: 16/12/2025</small>
+                                                </td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-success mr-1" title="Reativar"><i data-feather="play-circle" style="width:14px;height:14px;"></i></button>
+                                                    <button class="btn btn-sm btn-outline-primary mr-1"><i data-feather="edit" style="width:14px;height:14px;"></i></button>
+                                                    <button class="btn btn-sm btn-outline-danger"><i data-feather="trash-2" style="width:14px;height:14px;"></i></button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Omeprazol</strong></td>
+                                                <td>20mg</td>
+                                                <td>1x/dia (jejum)</td>
+                                                <td>Oral</td>
+                                                <td><span class="badge badge-light-success">Ativo</span></td>
+                                                <td>—</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-warning mr-1" title="Suspender"><i data-feather="pause-circle" style="width:14px;height:14px;"></i></button>
+                                                    <button class="btn btn-sm btn-outline-primary mr-1"><i data-feather="edit" style="width:14px;height:14px;"></i></button>
+                                                    <button class="btn btn-sm btn-outline-danger"><i data-feather="trash-2" style="width:14px;height:14px;"></i></button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="text-muted small mt-2">
+                                    <i data-feather="info" style="width:14px;height:14px;"></i>
+                                    Linhas amarelas indicam medicamentos com suspensão ativa. Utilize o botão <i data-feather="pause-circle" style="width:12px;height:12px;"></i> para definir suspensão.
+                                </div>
+                            </div>
+
+                            <!-- ============================================ -->
+                            <!-- Tab 5: Alergias                              -->
+                            <!-- ============================================ -->
+                            <div class="tab-pane fade" id="tab-alergias">
+                                <h5 class="section-title">
+                                    <i data-feather="alert-triangle" class="mr-2" style="color: var(--danger);"></i>
+                                    Alergias e Intolerâncias
+                                </h5>
+
+                                <!-- Quick Yes/No -->
+                                <div class="form-group mb-4">
+                                    <label class="font-weight-bold">Alergias Conhecidas?</label>
+                                    <div class="inline-radio-group">
+                                        <div class="custom-control custom-radio">
+                                            <input type="radio" class="custom-control-input" id="alergias_nao" name="alergias_yn">
+                                            <label class="custom-control-label" for="alergias_nao">Não</label>
+                                        </div>
+                                        <div class="custom-control custom-radio">
+                                            <input type="radio" class="custom-control-input" id="alergias_sim" name="alergias_yn" checked>
+                                            <label class="custom-control-label" for="alergias_sim">Sim</label>
+                                        </div>
+                                        <input type="text" class="form-control" placeholder="Quais?" value="Penicilina e derivados">
+                                    </div>
+                                </div>
+
+                                <hr>
+
+                                <div class="row mb-4">
+                                    <div class="col-md-5">
+                                        <input type="text" class="form-control" placeholder="Alergia/Intolerância...">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <select class="form-control">
+                                            <option>Medicamentosa</option>
+                                            <option>Alimentar</option>
+                                            <option>Contraste</option>
+                                            <option>Látex</option>
+                                            <option>Outro</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <select class="form-control">
+                                            <option>Grave</option>
+                                            <option>Moderada</option>
+                                            <option>Ligeira</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <button class="btn btn-danger btn-block">
+                                            <i data-feather="plus" style="width:16px;height:16px;"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="alert alert-danger">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <i data-feather="alert-octagon" class="mr-2"></i>
+                                        <strong>Penicilina e derivados</strong>
+                                        <span class="badge badge-danger ml-2">GRAVE</span>
+                                        <button class="btn btn-sm btn-outline-danger ml-auto"><i data-feather="trash-2" style="width:14px;height:14px;"></i></button>
+                                    </div>
+                                    <small>Tipo: Medicamentosa | Reação: Anafilaxia documentada em 2018</small>
+                                </div>
+
+                                <div class="form-group mt-4">
+                                    <label class="font-weight-bold">Detalhes das Reações Alérgicas</label>
+                                    <textarea class="form-control" rows="3" placeholder="Descrever reações anteriores...">Episódio de anafilaxia em 2018 após administração de Amoxicilina. Necessitou de adrenalina IM. Evitar todos os beta-lactâmicos.</textarea>
+                                </div>
+                            </div>
+
+                            <!-- ============================================ -->
+                            <!-- Tab 6: Preparação                            -->
+                            <!-- ============================================ -->
+                            <div class="tab-pane fade" id="tab-preparacao">
+                                <h5 class="section-title">
+                                    <i data-feather="clipboard" class="mr-2" style="color: var(--primary);"></i>
+                                    Preparação para o Exame
+                                </h5>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Tipo de Preparação</label>
+                                            <select class="form-control">
+                                                <option>Moviprep (2L split-dose)</option>
+                                                <option>Klean-Prep (4L)</option>
+                                                <option selected>Plenvu</option>
+                                                <option>Citrafleet</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Dias de Dieta</label>
+                                            <select class="form-control">
+                                                <option>2 dias</option>
+                                                <option selected>3 dias</option>
+                                                <option>5 dias</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Horários de Toma -->
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Horários de Toma</label>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <label class="small text-muted">1.ª Toma</label>
+                                            <input type="time" class="form-control" placeholder="--:--">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="small text-muted">2.ª Toma</label>
+                                            <input type="time" class="form-control" placeholder="--:--">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Auxiliares de Preparação (renamed from Métodos Auxiliares) -->
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Auxiliares de Preparação</label>
+                                    <div class="aux-method-row">
+                                        <div class="custom-control custom-checkbox">
+                                            <input type="checkbox" class="custom-control-input" id="aux_dulcolax">
+                                            <label class="custom-control-label" for="aux_dulcolax">Dulcolax</label>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <input type="text" class="form-control form-control-sm" placeholder="Quantidade">
+                                        </div>
+                                    </div>
+                                    <div class="aux-method-row">
+                                        <div class="custom-control custom-checkbox">
+                                            <input type="checkbox" class="custom-control-input" id="aux_movicoil">
+                                            <label class="custom-control-label" for="aux_movicoil">Movicoil</label>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <input type="text" class="form-control form-control-sm" placeholder="Quantidade">
+                                        </div>
+                                    </div>
+                                    <div class="aux-method-row">
+                                        <div class="custom-control custom-checkbox">
+                                            <input type="checkbox" class="custom-control-input" id="aux_outro">
+                                            <label class="custom-control-label" for="aux_outro">Outro</label>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <input type="text" class="form-control form-control-sm" placeholder="Quantidade">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <hr>
+
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Instruções de Preparação Entregues</label>
+                                    <div class="custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input" id="prep1" checked>
+                                        <label class="custom-control-label" for="prep1">Folheto informativo de dieta</label>
+                                    </div>
+                                    <div class="custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input" id="prep2" checked>
+                                        <label class="custom-control-label" for="prep2">Instruções de toma da preparação</label>
+                                    </div>
+                                    <div class="custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input" id="prep3" checked>
+                                        <label class="custom-control-label" for="prep3">Contactos de emergência</label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Confirmação Telefónica</label>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <input type="date" class="form-control" value="2025-12-14">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <input type="time" class="form-control" value="14:30">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <select class="form-control">
+                                                <option selected>Confirmada</option>
+                                                <option>Não atendeu</option>
+                                                <option>Reagendar</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Notas sobre Preparação</label>
+                                    <textarea class="form-control" rows="3">Paciente refere boa tolerância à preparação anterior. Instruído sobre split-dose na véspera e manhã do exame.</textarea>
+                                </div>
+                            </div>
+
+
+
+                            <!-- ============================================ -->
+                            <!-- Tab 8: Anexos e Documentação (MERGED)        -->
+                            <!-- Merges: Documentos + Métodos Auxiliares +    -->
+                            <!--          Verificações                        -->
+                            <!-- ============================================ -->
+                            <div class="tab-pane fade" id="tab-anexos">
+                                <h5 class="section-title">
+                                    <i data-feather="file-text" class="mr-2" style="color: var(--primary);"></i>
+                                    Anexos e Documentação
+                                </h5>
+
+                                <div class="alert alert-info d-flex align-items-center mb-4">
+                                    <i data-feather="info" class="mr-2"></i>
+                                    <span>Cada MCDT tem uma zona de verificação e anexo. Ao marcar "Verificado", o utilizador autenticado e a data/hora são registados automaticamente.</span>
+                                </div>
+
+                                <!-- Summary Progress -->
+                                <div class="mb-4">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="font-weight-bold" style="color: var(--heading-color);">Progresso de Verificações</span>
+                                        <span class="font-weight-bold" style="color: var(--success);">3 / 5 verificados</span>
+                                    </div>
+                                    <div class="progress" style="height: 10px;">
+                                        <div class="progress-bar" style="width: 60%; background: var(--success);"></div>
+                                    </div>
+                                </div>
+
+                                <!-- ---- MCDTs as Cards ---- -->
+                                <h6 class="font-weight-bold mb-3" style="color: var(--heading-color);">
+                                    <i data-feather="activity" style="width:16px;height:16px;" class="mr-1"></i>
+                                    Métodos Auxiliares de Diagnóstico (MCDTs)
+                                </h6>
+
+                                <!-- Add MCDT -->
+                                <div class="row mb-4">
+                                    <div class="col-md-6">
+                                        <select class="form-control" id="selectMcdt">
+                                            <option value="">Adicionar MCDT...</option>
+                                            <option>Análises Clínicas</option>
+                                            <option>ECG (Eletrocardiograma)</option>
+                                            <option>Rx Tórax</option>
+                                            <option>Ecocardiograma</option>
+                                            <option>Espirometria</option>
+                                            <option>Hemograma Completo</option>
+                                            <option>Coagulação (INR/aPTT)</option>
+                                            <option>Bioquímica (Glicose, Ureia, Creatinina)</option>
+                                            <option>Função Hepática</option>
+                                            <option>Ionograma</option>
+                                            <option>Gasimetria</option>
+                                            <option>Prova de Esforço</option>
+                                            <option>TAC</option>
+                                            <option>RMN</option>
+                                            <option>Ecografia Abdominal</option>
+                                            <option>Outro</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="text" class="form-control" placeholder="Notas...">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <button class="btn btn-primary btn-block">
+                                            <i data-feather="plus" style="width:16px;height:16px;" class="mr-1"></i>
+                                            Adicionar
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- MCDT Card: ECG -->
+                                <div class="mcdt-card verified">
+                                    <div class="mcdt-header">
+                                        <div class="mcdt-title">
+                                            <i data-feather="activity" style="width:18px;height:18px;color:var(--info);" class="mr-2"></i>
+                                            ECG (Eletrocardiograma)
+                                        </div>
+                                        <div class="d-flex align-items-center">
+                                            <span class="badge badge-light-success mr-2">Verificado</span>
+                                            <button class="btn btn-sm btn-outline-danger"><i data-feather="trash-2" style="width:14px;height:14px;"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="mcdt-body">
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="custom-control custom-checkbox mr-3">
+                                                    <input type="checkbox" class="custom-control-input" id="mcdt_ecg_verif" checked>
+                                                    <label class="custom-control-label font-weight-bold" for="mcdt_ecg_verif">Verificado</label>
+                                                </div>
+                                            </div>
+                                            <div class="verification-log">
+                                                <i data-feather="user" style="width:12px;height:12px;"></i> Enf. Ana Santos &bull; 15/12/2025 11:45
+                                            </div>
+                                            <div class="mt-2">
+                                                <small class="text-muted"><strong>Notas:</strong> Ritmo sinusal normal. Sem alterações significativas.</small>
+                                            </div>
+                                        </div>
+                                        <div class="mcdt-file-zone has-file">
+                                            <i data-feather="file-text" style="width:20px;height:20px;"></i>
+                                            <div class="small mt-1">ECG_20251210.pdf</div>
+                                            <div class="small">856 KB</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- MCDT Card: Análises Clínicas -->
+                                <div class="mcdt-card verified">
+                                    <div class="mcdt-header">
+                                        <div class="mcdt-title">
+                                            <i data-feather="droplet" style="width:18px;height:18px;color:var(--danger);" class="mr-2"></i>
+                                            Análises Clínicas
+                                        </div>
+                                        <div class="d-flex align-items-center">
+                                            <span class="badge badge-light-success mr-2">Verificado</span>
+                                            <button class="btn btn-sm btn-outline-danger"><i data-feather="trash-2" style="width:14px;height:14px;"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="mcdt-body">
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="custom-control custom-checkbox mr-3">
+                                                    <input type="checkbox" class="custom-control-input" id="mcdt_analises_verif" checked>
+                                                    <label class="custom-control-label font-weight-bold" for="mcdt_analises_verif">Verificado</label>
+                                                </div>
+                                            </div>
+                                            <div class="verification-log">
+                                                <i data-feather="user" style="width:12px;height:12px;"></i> Enf. Ana Santos &bull; 15/12/2025 11:46
+                                            </div>
+                                            <div class="mt-2">
+                                                <small class="text-muted"><strong>Notas:</strong> Hemograma, coagulação, bioquímica. Valores dentro da normalidade.</small>
+                                            </div>
+                                        </div>
+                                        <div class="mcdt-file-zone has-file">
+                                            <i data-feather="file-text" style="width:20px;height:20px;"></i>
+                                            <div class="small mt-1">Analises_Pre_Op.pdf</div>
+                                            <div class="small">1.2 MB</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- MCDT Card: Rx Tórax (pending) -->
+                                <div class="mcdt-card pending">
+                                    <div class="mcdt-header">
+                                        <div class="mcdt-title">
+                                            <i data-feather="image" style="width:18px;height:18px;color:var(--warning);" class="mr-2"></i>
+                                            Rx Tórax
+                                        </div>
+                                        <div class="d-flex align-items-center">
+                                            <span class="badge badge-light-warning mr-2">Pendente</span>
+                                            <button class="btn btn-sm btn-outline-danger"><i data-feather="trash-2" style="width:14px;height:14px;"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="mcdt-body">
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <div class="custom-control custom-checkbox mr-3">
+                                                    <input type="checkbox" class="custom-control-input" id="mcdt_rx_verif">
+                                                    <label class="custom-control-label font-weight-bold" for="mcdt_rx_verif">Verificado</label>
+                                                </div>
+                                            </div>
+                                            <div class="mt-2">
+                                                <small class="text-muted"><strong>Notas:</strong> Solicitado — aguarda resultado</small>
+                                            </div>
+                                        </div>
+                                        <div class="mcdt-file-zone">
+                                            <i data-feather="upload" style="width:20px;height:20px;"></i>
+                                            <div class="small mt-1">Anexar ficheiro</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <hr class="my-4">
+
+                                <!-- Verificações Obrigatórias (non-MCDT) -->
+                                <h6 class="font-weight-bold mb-3" style="color: var(--heading-color);">
+                                    <i data-feather="check-square" style="width:16px;height:16px;" class="mr-1"></i>
+                                    Verificações Obrigatórias
+                                </h6>
+
+                                <div class="verif-checklist-item checked">
+                                    <div class="d-flex align-items-center">
+                                        <div class="custom-control custom-checkbox mr-3">
+                                            <input type="checkbox" class="custom-control-input" id="vcheck_consentimento" checked>
+                                            <label class="custom-control-label" for="vcheck_consentimento"></label>
+                                        </div>
+                                        <div>
+                                            <div class="font-weight-bold">Consentimento Informado</div>
+                                            <small class="text-muted">Documento de consentimento assinado pelo paciente</small>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="badge badge-light-success">Verificado</span>
+                                        <div class="text-muted small mt-1">15/12/2025 11:43 — Enf. Ana Santos</div>
+                                    </div>
+                                </div>
+
+                                <div class="verif-checklist-item unchecked">
+                                    <div class="d-flex align-items-center">
+                                        <div class="custom-control custom-checkbox mr-3">
+                                            <input type="checkbox" class="custom-control-input" id="vcheck_prep">
+                                            <label class="custom-control-label" for="vcheck_prep"></label>
+                                        </div>
+                                        <div>
+                                            <div class="font-weight-bold">Instruções de Preparação Confirmadas</div>
+                                            <small class="text-muted">Confirmação telefónica de que o paciente compreendeu as instruções</small>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="badge badge-light-warning">Pendente</span>
+                                    </div>
+                                </div>
+
+                                <hr class="my-4">
+
+                                <!-- Outros Documentos (generic upload) -->
+                                <h6 class="font-weight-bold mb-3" style="color: var(--heading-color);">
+                                    <i data-feather="paperclip" style="width:16px;height:16px;" class="mr-1"></i>
+                                    Outros Documentos
+                                </h6>
+
+                                <div class="file-upload-area mb-4">
+                                    <i data-feather="upload-cloud" style="width:48px;height:48px;" class="mb-2"></i>
+                                    <h6>Arrastar ficheiros ou clicar para upload</h6>
+                                    <p class="text-muted mb-0">PDF, JPG, PNG até 10MB</p>
+                                    <input type="file" class="d-none" multiple>
+                                </div>
+                            </div>
+
+                            <!-- ============================================ -->
+                            <!-- Tab 9: Consultas Anteriores                  -->
+                            <!-- ============================================ -->
+                            <div class="tab-pane fade" id="tab-historico">
+                                <h5 class="section-title">
+                                    <i data-feather="clock" class="mr-2" style="color: var(--primary);"></i>
+                                    Consultas Anteriores de Episódios Passados
+                                </h5>
+
+                                <p class="text-muted mb-4">Histórico de consultas de preparação realizadas em episódios anteriores deste paciente.</p>
+
+                                <!-- Past Consultation 1 -->
+                                <div class="past-consultation-card">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <div>
+                                            <h6 class="font-weight-bold mb-1" style="color: var(--heading-color);">
+                                                <i data-feather="calendar" style="width:16px;height:16px;" class="mr-1"></i>
+                                                Episódio #1247 — 03/06/2024
+                                            </h6>
+                                            <div class="text-muted small">
+                                                <span class="mr-3"><i data-feather="activity" style="width:12px;height:12px;"></i> Endoscopia Digestiva Alta</span>
+                                                <span class="mr-3"><i data-feather="calendar" style="width:12px;height:12px;"></i> Data Exame: 10/06/2024</span>
+                                                <span><i data-feather="user" style="width:12px;height:12px;"></i> Enf. Leonor Monteiro</span>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="badge badge-light-success badge-pill">Validada</span>
+                                        </div>
+                                    </div>
+                                    <hr class="my-2">
+                                    <div class="row text-muted small">
+                                        <div class="col-md-3"><strong>Peso:</strong> 80 kg</div>
+                                        <div class="col-md-3"><strong>Altura:</strong> 172 cm</div>
+                                        <div class="col-md-3"><strong>IMC:</strong> 27.0</div>
+                                        <div class="col-md-3"><strong>ASA:</strong> II</div>
+                                    </div>
+                                    <div class="row text-muted small mt-1">
+                                        <div class="col-md-6"><strong>Patologias:</strong> HTA, DM2</div>
+                                        <div class="col-md-6"><strong>Alergias:</strong> Penicilina (Grave)</div>
+                                    </div>
+                                    <div class="row text-muted small mt-1">
+                                        <div class="col-md-6"><strong>Motivo:</strong> Vigilância</div>
+                                        <div class="col-md-6"><strong>Preparação:</strong> Moviprep 2L split-dose</div>
+                                    </div>
+
+                                    <!-- Exames Realizados -->
+                                    <div class="mt-2 p-2" style="background: rgba(0,207,232,0.04); border-radius: 0.358rem;">
+                                        <small class="font-weight-bold" style="color: var(--info);">
+                                            <i data-feather="clipboard" style="width:12px;height:12px;"></i> Exames Realizados:
+                                        </small>
+                                        <div class="d-flex flex-wrap mt-1">
+                                            <span class="badge badge-light-info mr-1 mb-1">EDA</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Resultados -->
+                                    <div class="mt-2 p-2" style="background: rgba(40,199,111,0.04); border-radius: 0.358rem;">
+                                        <small class="font-weight-bold" style="color: var(--success);">
+                                            <i data-feather="file-text" style="width:12px;height:12px;"></i> Resultados:
+                                        </small>
+                                        <div class="text-muted small mt-1">
+                                            EDA normal. Sem lesões. Biópsia gástrica: gastrite crónica ligeira.
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-2">
+                                        <button class="btn btn-sm btn-outline-primary">
+                                            <i data-feather="eye" style="width:14px;height:14px;" class="mr-1"></i>
+                                            Ver Consulta Completa
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-primary ml-1">
+                                            <i data-feather="copy" style="width:14px;height:14px;" class="mr-1"></i>
+                                            Copiar Dados para Atual
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Past Consultation 2 -->
+                                <div class="past-consultation-card">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <div>
+                                            <h6 class="font-weight-bold mb-1" style="color: var(--heading-color);">
+                                                <i data-feather="calendar" style="width:16px;height:16px;" class="mr-1"></i>
+                                                Episódio #983 — 15/11/2023
+                                            </h6>
+                                            <div class="text-muted small">
+                                                <span class="mr-3"><i data-feather="activity" style="width:12px;height:12px;"></i> Colonoscopia Total</span>
+                                                <span class="mr-3"><i data-feather="calendar" style="width:12px;height:12px;"></i> Data Exame: 22/11/2023</span>
+                                                <span><i data-feather="user" style="width:12px;height:12px;"></i> Enf. Ana Santos</span>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="badge badge-light-success badge-pill">Validada</span>
+                                        </div>
+                                    </div>
+                                    <hr class="my-2">
+                                    <div class="row text-muted small">
+                                        <div class="col-md-3"><strong>Peso:</strong> 82 kg</div>
+                                        <div class="col-md-3"><strong>Altura:</strong> 172 cm</div>
+                                        <div class="col-md-3"><strong>IMC:</strong> 27.7</div>
+                                        <div class="col-md-3"><strong>ASA:</strong> II</div>
+                                    </div>
+                                    <div class="row text-muted small mt-1">
+                                        <div class="col-md-6"><strong>Patologias:</strong> HTA, DM2, DPOC</div>
+                                        <div class="col-md-6"><strong>Alergias:</strong> Penicilina (Grave)</div>
+                                    </div>
+                                    <div class="row text-muted small mt-1">
+                                        <div class="col-md-6"><strong>Motivo:</strong> Rastreio / Controlo pós-polipectomia</div>
+                                        <div class="col-md-6"><strong>Preparação:</strong> Klean-Prep 4L</div>
+                                    </div>
+
+                                    <!-- Exames Realizados -->
+                                    <div class="mt-2 p-2" style="background: rgba(0,207,232,0.04); border-radius: 0.358rem;">
+                                        <small class="font-weight-bold" style="color: var(--info);">
+                                            <i data-feather="clipboard" style="width:12px;height:12px;"></i> Exames Realizados:
+                                        </small>
+                                        <div class="d-flex flex-wrap mt-1">
+                                            <span class="badge badge-light-info mr-1 mb-1">Colonoscopia Total</span>
+                                            <span class="badge badge-light-warning mr-1 mb-1">Anestesia (Propofol)</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Resultados -->
+                                    <div class="mt-2 p-2" style="background: rgba(234,84,85,0.04); border-radius: 0.358rem;">
+                                        <small class="font-weight-bold" style="color: var(--danger);">
+                                            <i data-feather="alert-circle" style="width:12px;height:12px;"></i> Resultados:
+                                        </small>
+                                        <div class="text-muted small mt-1">
+                                            Má preparação — Exame inconclusivo. Pólipo séssil no cólon sigmóide (8mm) — polipectomia realizada. Necessita repetição em 12 meses.
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-2">
+                                        <button class="btn btn-sm btn-outline-primary">
+                                            <i data-feather="eye" style="width:14px;height:14px;" class="mr-1"></i>
+                                            Ver Consulta Completa
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-primary ml-1">
+                                            <i data-feather="copy" style="width:14px;height:14px;" class="mr-1"></i>
+                                            Copiar Dados para Atual
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Summary Alert -->
+                                <div class="alert alert-warning mt-3">
+                                    <div class="d-flex align-items-center">
+                                        <i data-feather="alert-triangle" class="mr-2"></i>
+                                        <div>
+                                            <strong>Nota do episódio anterior:</strong> Preparação intestinal insuficiente na última colonoscopia (Nov/2023). 
+                                            Considerar reforço das instruções de preparação e aumento dos dias de dieta.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Consultation Metadata -->
+                        <div class="consultation-meta">
+                            <h6 class="font-weight-bold mb-3" style="color: var(--heading-color);">
+                                <i data-feather="info" style="width:16px;height:16px;" class="mr-1"></i>
+                                Dados da Consulta
+                            </h6>
+
+                            <div class="form-group">
+                                <label class="font-weight-bold">Observações</label>
+                                <textarea class="form-control" rows="3" placeholder="Observações gerais da consulta...">- Vem acompanhada
+- Medicação: Perindopril + Amlodipina; Cloreto de Tróspio; Ácido alendrónico + Colecalciferol; Atorvastatina
+- Não tem email, marido vai buscar preparação à clínica</textarea>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Data</label>
+                                        <input type="date" class="form-control" value="2025-12-15">
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Hora Início</label>
+                                        <input type="time" class="form-control" value="11:42">
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Hora Fim</label>
+                                        <input type="time" class="form-control" value="11:54">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Realizado por</label>
+                                        <select class="form-control">
+                                            <option value="">Selecionar...</option>
+                                            <option selected>Enf. Leonor Monteiro</option>
+                                            <option>Enf. Ana Santos</option>
+                                            <option>Enf. Maria Silva</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Validado por</label>
+                                        <select class="form-control">
+                                            <option value="">Selecionar uma opção</option>
+                                            <option>Enf. Leonor Monteiro</option>
+                                            <option>Enf. Ana Santos</option>
+                                            <option>Dr. Pinto Leite</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-0">
+                                        <label class="font-weight-bold">Informação disponibilizada a</label>
+                                        <select class="form-control">
+                                            <option value="">Selecionar...</option>
+                                            <option selected>Própria (Telefonicamente)</option>
+                                            <option>Própria (Presencialmente)</option>
+                                            <option>Familiar (Telefonicamente)</option>
+                                            <option>Familiar (Presencialmente)</option>
+                                            <option>Representante Legal</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer Actions -->
+                        <div class="footer-actions">
+                            <div class="d-flex justify-content-between">
+                                <button class="btn btn-outline-secondary">
+                                    <i data-feather="x" style="width:16px;height:16px;" class="mr-1"></i>
+                                    Cancelar
+                                </button>
+                                <div>
+                                    <button class="btn btn-primary mr-2">
+                                        <i data-feather="save" style="width:16px;height:16px;" class="mr-1"></i>
+                                        Gravar
+                                    </button>
+                                    <button class="btn btn-success">
+                                        <i data-feather="check-circle" style="width:16px;height:16px;" class="mr-1"></i>
+                                        Validar Consulta
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            feather.replace();
+
+            // Initialize Select2 dropdowns
+            $('#selectMotivos').select2({
+                theme: 'bootstrap4',
+                placeholder: 'Selecionar uma ou mais opções',
+                allowClear: true
+            });
+
+            $('#selectOutrosAntecedentes').select2({
+                theme: 'bootstrap4',
+                placeholder: 'Adicionar antecedente...'
+            });
+
+            $('#selectPathology').select2({
+                theme: 'bootstrap4',
+                placeholder: 'Selecionar patologia...'
+            });
+
+            $('#selectMcdt').select2({
+                theme: 'bootstrap4',
+                placeholder: 'Adicionar MCDT...'
+            });
+
+            // Fix Select2 rendering on hidden tabs — re-initialize when tab becomes visible
+            $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+                var target = $(e.target).attr('href');
+                $(target).find('.select2-container').each(function() {
+                    var $select = $(this).prev('select');
+                    if ($select.length) {
+                        $select.select2('destroy').select2({
+                            theme: 'bootstrap4',
+                            placeholder: $select.attr('placeholder') || $select.find('option:first').text(),
+                            allowClear: $select.prop('multiple')
+                        });
+                    }
+                });
+            });
+
+            // Auto-log user on verification checkbox click
+            $(document).on('change', '.mcdt-card .custom-control-input, .verif-checklist-item .custom-control-input', function() {
+                var $card = $(this).closest('.mcdt-card, .verif-checklist-item');
+                var now = new Date();
+                var dateStr = now.toLocaleDateString('pt-PT') + ' ' + now.toLocaleTimeString('pt-PT', {hour:'2-digit', minute:'2-digit'});
+
+                if ($(this).is(':checked')) {
+                    $card.removeClass('pending unchecked').addClass('verified checked');
+                    $card.find('.badge-light-warning').removeClass('badge-light-warning').addClass('badge-light-success').text('Verificado');
+                    // Log: in production this would use the authenticated user
+                    var logHtml = '<div class="verification-log"><i data-feather="user" style="width:12px;height:12px;"></i> Utilizador Autenticado &bull; ' + dateStr + '</div>';
+                    if ($card.find('.verification-log').length === 0) {
+                        $(this).closest('.d-flex').after(logHtml);
+                        feather.replace();
+                    }
+                } else {
+                    $card.removeClass('verified checked').addClass('pending unchecked');
+                    $card.find('.badge-light-success').removeClass('badge-light-success').addClass('badge-light-warning').text('Pendente');
+                    $card.find('.verification-log').remove();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
